@@ -147,32 +147,32 @@ function Index() {
       <section className="studio-section studio-services" id="services">
         <div className="studio-section__inner">
           <div className="studio-services__editorial">
-            <div className="studio-services__left">
+            <div className="studio-services__header">
               <p className="studio-eyebrow">03 / What we do</p>
               <h2 className="studio-section-title">Considered from the outset.</h2>
               <p className="studio-services__intro">
                 From a first sketch to the last detail, each part of the process stays connected
                 to the whole.
               </p>
-              <div className="studio-services__list" aria-label="Our services">
-                {services.map((service, index) => (
-                  <button
-                    className={`studio-service${activeService === index ? " is-active" : ""}`}
-                    key={service.number}
-                    type="button"
-                    aria-pressed={activeService === index}
-                    onMouseEnter={() => setActiveService(index)}
-                    onFocus={() => setActiveService(index)}
-                    onClick={() => setActiveService(index)}
-                  >
-                    <span className="studio-service__number">{service.number}</span>
-                    <span className="studio-service__title">{service.title}</span>
-                    <span className="studio-service__mark" aria-hidden="true">
-                      <MoveUpRight />
-                    </span>
-                  </button>
-                ))}
-              </div>
+            </div>
+            <div className="studio-services__list" aria-label="Our services">
+              {services.map((service, index) => (
+                <button
+                  className={`studio-service${activeService === index ? " is-active" : ""}`}
+                  key={service.number}
+                  type="button"
+                  aria-pressed={activeService === index}
+                  onMouseEnter={() => setActiveService(index)}
+                  onFocus={() => setActiveService(index)}
+                  onClick={() => setActiveService(index)}
+                >
+                  <span className="studio-service__number">{service.number}</span>
+                  <span className="studio-service__title">{service.title}</span>
+                  <span className="studio-service__mark" aria-hidden="true">
+                    <MoveUpRight />
+                  </span>
+                </button>
+              ))}
             </div>
             <div className="studio-services__visual" aria-live="polite">
               <div className="studio-services__image-wrap">
