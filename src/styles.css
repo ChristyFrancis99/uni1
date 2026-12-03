@@ -253,13 +253,14 @@ html.lenis body {
   z-index: -2;
   object-fit: cover;
   object-position: center;
-  transition: opacity 450ms ease;
+  transition: none;
 }
 
 .sequence-hero__canvas {
   z-index: -1;
   opacity: 0;
-  transition: opacity 450ms ease;
+  image-rendering: auto;
+  transition: none;
 }
 
 .sequence-hero__canvas.is-ready {
