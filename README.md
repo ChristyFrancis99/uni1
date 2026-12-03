@@ -1,24 +1,49 @@
-# Screenshot Perfect
+# Uni Design
 
-Implement exactly the screenshot and nothing else
+A cinematic architecture and interiors portfolio featuring a scroll-controlled image sequence, studio information, services, selected work, and contact details.
 
-This project was built with [Lovable](https://lovable.dev).
+## Tech stack
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b93c608d-b33c-47b3-bb09-bc535fe6b3f3).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- React and TypeScript
+- TanStack Start and TanStack Router
+- Vite
+- Tailwind CSS
+- GSAP ScrollTrigger for scroll-driven animation
+- Lenis for smooth scrolling
+- HTML Canvas for the image sequence
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Install dependencies:
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
+
+Run the production build:
+
+```bash
+npm run build
+```
+
+Run lint checks:
+
+```bash
+npm run lint
+```
+
+Run tests:
+
+```bash
+npm test
+```
+
+## Image sequence
+
+Place the numbered frame asset manifests and their corresponding image files in `src/assets/sequence/`. The sequence loader sorts the frame assets by their frame number.
