@@ -1,8 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { frameIndexForProgress, sortFramePaths } from "@/lib/frame-sequence";
+import { SEQUENCE_FRAME_URLS } from "@/lib/sequence-frame-assets";
 
 describe("architectural frame sequence", () => {
-  it("keeps all 84 frames in numerical order", () => {
+  it("provides all 84 production PNG frame URLs in numerical order", () => {
+    expect(SEQUENCE_FRAME_URLS).toHaveLength(84);
+    expect(SEQUENCE_FRAME_URLS[0]).toBe("/frames/ezgif-frame-001.png");
+    expect(SEQUENCE_FRAME_URLS[83]).toBe("/frames/ezgif-frame-084.png");
+    expect(SEQUENCE_FRAME_URLS).toEqual(
+      Array.from({ length: 84 }, (_, index) => `/frames/ezgif-frame-${String(index + 1).padStart(3, "0")}.png`),
+    );
+  });
+
+  it("sorts numbered frame paths in numerical order", () => {
     const reversedPaths = Array.from({ length: 84 }, (_, index) => {
       const frameNumber = String(index + 1).padStart(3, "0");
       return `ezgif-frame-${frameNumber}.jpg.asset.json`;
