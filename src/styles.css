@@ -332,7 +332,7 @@ html.lenis body {
   z-index: 1000;
   display: grid;
   width: min(31rem, calc(100vw - 2rem));
-  grid-template-columns: 0.8fr repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   padding: 0.3rem;
   transform: translateX(-50%);
   isolation: isolate;
@@ -349,7 +349,7 @@ html.lenis body {
   z-index: 0;
   top: 0.3rem;
   bottom: 0.3rem;
-  left: 0.3rem;
+  left: calc(0.3rem + (100% - 0.6rem) / 6);
   width: calc((100% - 0.6rem) / 6);
   border-radius: 999px;
   background: var(--nav-glass-indicator);
@@ -358,19 +358,19 @@ html.lenis body {
 }
 
 .sequence-hero__nav[data-active-section="studio"] .sequence-hero__nav-indicator {
-  transform: translateX(200%);
+  transform: translateX(100%);
 }
 
 .sequence-hero__nav[data-active-section="services"] .sequence-hero__nav-indicator {
-  transform: translateX(300%);
+  transform: translateX(200%);
 }
 
 .sequence-hero__nav[data-active-section="projects"] .sequence-hero__nav-indicator {
-  transform: translateX(400%);
+  transform: translateX(300%);
 }
 
 .sequence-hero__nav[data-active-section="contact"] .sequence-hero__nav-indicator {
-  transform: translateX(500%);
+  transform: translateX(400%);
 }
 
 .sequence-hero__nav-logo {
