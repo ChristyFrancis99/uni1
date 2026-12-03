@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
 import { frameIndexForProgress } from "@/lib/frame-sequence";
 import { SEQUENCE_FRAME_URLS } from "@/lib/sequence-frame-assets";
 
@@ -25,6 +26,11 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
   const [hasCanvasFrame, setHasCanvasFrame] = useState(false);
   const [loadingDone, setLoadingDone] = useState(false);
   const [activeNavSection, setActiveNavSection] = useState<ActiveNavSection>("home");
+  const [navPortalTarget, setNavPortalTarget] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    setNavPortalTarget(document.body);
+  }, []);
 
   useEffect(() => {
     const observedSections: Array<{ id: string; navSection: ActiveNavSection }> = [
@@ -81,7 +87,11 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
   useEffect(() => {
     const canvas = canvasRef.current;
     const stage = stageRef.current;
-    if (!canvas || !stage || SEQUENCE_FRAME_URLS.length === 0) return;
+    if (!canvas || !stage) return;
+    if (SEQUENCE_FRAME_URLS.length === 0) {
+      setLoadingDone(true);
+      return;
+    }
 
     const context = canvas.getContext("2d", { alpha: false });
     if (!context) {
@@ -359,46 +369,51 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
             <span className="studio-wordmark__descriptor">Architecture &amp; interiors</span>
           </span>
         </a>
-        <nav
-          className="sequence-hero__nav"
-          aria-label="Main navigation"
-          data-active-section={activeNavSection}
-        >
-          <span className="sequence-hero__nav-indicator" aria-hidden="true" />
-          <a
-            href="#top"
-            aria-current={activeNavSection === "home" ? "location" : undefined}
-            onClick={(event) => navigateToSection(event, "top", "home")}
-          >
-            Home
-          </a>
-          <a
-            href="#work"
-            aria-current={activeNavSection === "projects" ? "location" : undefined}
-            onClick={(event) => navigateToSection(event, "work", "projects")}
-          >
-            Projects
-          </a>
-          <a
-            href="#studio"
-            aria-current={activeNavSection === "studio" ? "location" : undefined}
-            onClick={(event) => navigateToSection(event, "studio", "studio")}
-          >
-            Studio
-          </a>
-          <a
-            href="#contact"
-            aria-current={activeNavSection === "contact" ? "location" : undefined}
-            onClick={(event) => navigateToSection(event, "contact", "contact")}
-          >
-            Contact
-          </a>
-        </nav>
+        {navPortalTarget
+          ? createPortal(
+              <nav
+                className="sequence-hero__nav"
+                aria-label="Main navigation"
+                data-active-section={activeNavSection}
+              >
+                <span className="sequence-hero__nav-indicator" aria-hidden="true" />
+                <a
+                  href="#top"
+                  aria-current={activeNavSection === "home" ? "location" : undefined}
+                  onClick={(event) => navigateToSection(event, "top", "home")}
+                >
+                  Home
+                </a>
+                <a
+                  href="#work"
+                  aria-current={activeNavSection === "projects" ? "location" : undefined}
+                  onClick={(event) => navigateToSection(event, "work", "projects")}
+                >
+                  Projects
+                </a>
+                <a
+                  href="#studio"
+                  aria-current={activeNavSection === "studio" ? "location" : undefined}
+                  onClick={(event) => navigateToSection(event, "studio", "studio")}
+                >
+                  Studio
+                </a>
+                <a
+                  href="#contact"
+                  aria-current={activeNavSection === "contact" ? "location" : undefined}
+                  onClick={(event) => navigateToSection(event, "contact", "contact")}
+                >
+                  Contact
+                </a>
+              </nav>,
+              navPortalTarget,
+            )
+          : null}
       </header>
 
       <div className="sequence-hero__content">
         <p className="sequence-hero__eyebrow">Independent architecture &amp; interiors</p>
-        <h1 className="sequence-hero__title">{studioName}</h1>
+        <h1 className="sequence-hero__title">Light &amp; Linearity</h1>
         <p className="sequence-hero__description">
           Spaces shaped by the light within, and the everyday rituals that make a place feel like home.
         </p>
