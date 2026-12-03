@@ -4,7 +4,7 @@ import { frameIndexForProgress } from "@/lib/frame-sequence";
 import { SEQUENCE_FRAME_URLS } from "@/lib/sequence-frame-assets";
 
 const BITMAP_CACHE_LIMIT = 12;
-const PRELOAD_CONCURRENCY = 8;
+const PRELOAD_CONCURRENCY = 4;
 
 interface ScrollSequenceHeroProps {
   studioName: string;
