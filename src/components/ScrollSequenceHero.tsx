@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { frameIndexForProgress } from "@/lib/frame-sequence";
 import { SEQUENCE_FRAME_URLS } from "@/lib/sequence-frame-assets";
 
@@ -10,14 +9,74 @@ interface ScrollSequenceHeroProps {
   studioName: string;
 }
 
+type ActiveNavSection = "home" | "projects" | "studio" | "contact";
+
+interface SmoothScrollController {
+  scrollTo: (target: HTMLElement, options?: { duration?: number }) => void;
+}
+
 export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
   const stageRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const frameIndexRef = useRef(0);
+  const lenisRef = useRef<SmoothScrollController | null>(null);
   const [loadedFrames, setLoadedFrames] = useState(0);
   const [failedFrames, setFailedFrames] = useState(0);
   const [hasCanvasFrame, setHasCanvasFrame] = useState(false);
   const [loadingDone, setLoadingDone] = useState(false);
+  const [activeNavSection, setActiveNavSection] = useState<ActiveNavSection>("home");
+
+  useEffect(() => {
+    const observedSections: Array<{ id: string; navSection: ActiveNavSection }> = [
+      { id: "top", navSection: "home" },
+      { id: "studio", navSection: "studio" },
+      { id: "approach", navSection: "studio" },
+      { id: "services", navSection: "studio" },
+      { id: "work", navSection: "projects" },
+      { id: "contact", navSection: "contact" },
+    ];
+    const targets = observedSections.flatMap(({ id, navSection }) => {
+      const element = document.getElementById(id);
+      return element ? [{ element, navSection }] : [];
+    });
+    if (targets.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      () => {
+        const activationLine = window.innerHeight * 0.375;
+        const currentTarget = targets.find(({ element }) => {
+          const bounds = element.getBoundingClientRect();
+          return bounds.top <= activationLine && bounds.bottom > activationLine;
+        });
+        if (currentTarget) setActiveNavSection(currentTarget.navSection);
+      },
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+
+    targets.forEach(({ element }) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  const navigateToSection = (
+    event: MouseEvent<HTMLAnchorElement>,
+    id: string,
+    navSection: ActiveNavSection,
+  ) => {
+    event.preventDefault();
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+    } else if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { duration: 1.1 });
+    } else {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    window.history.replaceState(null, "", `#${id}`);
+    setActiveNavSection(navSection);
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -207,6 +266,9 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
 
         gsap.registerPlugin(ScrollTrigger);
         const lenis = new Lenis({ autoRaf: false, duration: 1.1, smoothWheel: true });
+        lenisRef.current = {
+          scrollTo: (target, options) => lenis.scrollTo(target, options),
+        };
         const onScroll = () => ScrollTrigger.update();
         const ticker = (time: number) => lenis.raf(time * 1000);
         lenis.on("scroll", onScroll);
@@ -237,6 +299,7 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
 
         scrollCleanup = () => {
           lenis.off("scroll", onScroll);
+          lenisRef.current = null;
           gsap.ticker.remove(ticker);
           gsap.ticker.lagSmoothing(500, 33);
           tween.scrollTrigger?.kill();
@@ -296,13 +359,40 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
             <span className="studio-wordmark__descriptor">Architecture &amp; interiors</span>
           </span>
         </a>
-        <nav className="sequence-hero__nav" aria-label="Main navigation">
-          <a href="#studio">Studio</a>
-          <a href="#approach">Approach</a>
-          <a href="#work">Work</a>
-          <Button asChild variant="outline" size="sm" className="sequence-hero__nav-cta">
-            <a href="#contact">Contact</a>
-          </Button>
+        <nav
+          className="sequence-hero__nav"
+          aria-label="Main navigation"
+          data-active-section={activeNavSection}
+        >
+          <span className="sequence-hero__nav-indicator" aria-hidden="true" />
+          <a
+            href="#top"
+            aria-current={activeNavSection === "home" ? "location" : undefined}
+            onClick={(event) => navigateToSection(event, "top", "home")}
+          >
+            Home
+          </a>
+          <a
+            href="#work"
+            aria-current={activeNavSection === "projects" ? "location" : undefined}
+            onClick={(event) => navigateToSection(event, "work", "projects")}
+          >
+            Projects
+          </a>
+          <a
+            href="#studio"
+            aria-current={activeNavSection === "studio" ? "location" : undefined}
+            onClick={(event) => navigateToSection(event, "studio", "studio")}
+          >
+            Studio
+          </a>
+          <a
+            href="#contact"
+            aria-current={activeNavSection === "contact" ? "location" : undefined}
+            onClick={(event) => navigateToSection(event, "contact", "contact")}
+          >
+            Contact
+          </a>
         </nav>
       </header>
 
