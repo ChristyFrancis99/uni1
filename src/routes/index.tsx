@@ -1,23 +1,215 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowDownRight, ArrowUpRight, MoveUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ScrollSequenceHero } from "@/components/ScrollSequenceHero";
+import { SEQUENCE_FRAME_URLS } from "@/lib/sequence-frame-assets";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const studioName = "Forma House";
+const studioEmail = "hello@yourstudio.com";
+
+const services = [
+  {
+    number: "01",
+    title: "Architecture",
+    description: "New homes and thoughtful alterations, shaped around light, site and daily life.",
+  },
+  {
+    number: "02",
+    title: "Interiors",
+    description: "Calm, tactile rooms with a considered relationship between material and use.",
+  },
+  {
+    number: "03",
+    title: "Renovation",
+    description: "A careful reworking of what is already there, making space for what comes next.",
+  },
+  {
+    number: "04",
+    title: "Spatial direction",
+    description: "Early-stage guidance for the shape, feeling and potential of a place.",
+  },
+];
+
+const projects = [
+  {
+    number: "01",
+    title: "The threshold",
+    type: "Balcony · An open edge",
+    image: SEQUENCE_FRAME_URLS[41] ?? "",
+    alt: "Warm evening light across a residential balcony",
+  },
+  {
+    number: "02",
+    title: "Room to gather",
+    type: "Living · Shared space",
+    image: SEQUENCE_FRAME_URLS[62] ?? "",
+    alt: "A softly lit living room connected to the dining space",
+  },
+  {
+    number: "03",
+    title: "Light at rest",
+    type: "Interior · Everyday rituals",
+    image: SEQUENCE_FRAME_URLS[83] ?? "",
+    alt: "Late sunlight falling across a quiet contemporary living room",
+  },
+];
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Forma House — Considered Architecture & Interiors" },
+      {
+        name: "description",
+        content:
+          "Forma House is an independent architecture and interiors studio shaping thoughtful places for everyday life.",
+      },
+      { property: "og:title", content: "Forma House — Considered Architecture & Interiors" },
+      {
+        property: "og:description",
+        content:
+          "An independent architecture and interiors studio shaping thoughtful places for everyday life.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="studio-site">
+      <ScrollSequenceHero studioName={studioName} />
+
+      <section className="studio-section studio-intro" id="studio">
+        <div className="studio-section__inner">
+          <p className="studio-eyebrow">01 / The studio</p>
+          <div className="studio-intro__grid">
+            <h2 className="studio-heading">
+              More room
+              <br />
+              <em>to feel at home.</em>
+            </h2>
+            <div className="studio-intro__copy">
+              <p className="studio-intro__lead">
+                A home is more than the lines around it. It is the light on the wall at four, the
+                quiet between rooms, the ease of being there.
+              </p>
+              <p className="studio-intro__body">
+                {studioName} works across architecture and interiors to make those small, daily
+                moments feel considered. Each project begins with listening to the place, and to
+                the people who will call it theirs.
+              </p>
+              <a className="studio-text-link" href="#approach">
+                A way of working <ArrowDownRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="studio-philosophy" id="approach">
+        <div className="studio-philosophy__image">
+          <img
+            src={SEQUENCE_FRAME_URLS[62] ?? ""}
+            alt="Sunlit interior with a quiet connection between living and dining"
+            loading="lazy"
+          />
+        </div>
+        <div className="studio-philosophy__content">
+          <p className="studio-eyebrow">02 / A point of view</p>
+          <h2 className="studio-philosophy__heading">
+            Space for the
+            <br />
+            <em>in-between.</em>
+          </h2>
+          <p className="studio-philosophy__copy">
+            We look for the connections that make a house feel whole: inside and outside, stillness
+            and movement, the familiar and the new. Natural materials, clear lines and the quality
+            of daylight do the quiet work.
+          </p>
+          <span className="studio-philosophy__note">Light · Material · Rhythm</span>
+        </div>
+      </section>
+
+      <section className="studio-section studio-services" id="services">
+        <div className="studio-section__inner">
+          <div className="studio-services__header">
+            <div>
+              <p className="studio-eyebrow">03 / What we do</p>
+              <h2 className="studio-section-title">Considered from the outset.</h2>
+            </div>
+            <p className="studio-section-aside">
+              From a first sketch to the last detail, each part of the process stays connected to
+              the whole.
+            </p>
+          </div>
+          <div className="studio-services__list">
+            {services.map((service) => (
+              <article className="studio-service" key={service.number}>
+                <span className="studio-service__number">{service.number}</span>
+                <h3 className="studio-service__title">{service.title}</h3>
+                <p className="studio-service__description">{service.description}</p>
+                <span className="studio-service__mark" aria-hidden="true">
+                  <MoveUpRight />
+                </span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="studio-section studio-work" id="work">
+        <div className="studio-section__inner">
+          <div className="studio-work__header">
+            <div>
+              <p className="studio-eyebrow">04 / Selected work</p>
+              <h2 className="studio-section-title">A study in living well.</h2>
+            </div>
+            <p className="studio-section-aside">
+              One residence, seen in changing light — from the first threshold to the quieter
+              corners within.
+            </p>
+          </div>
+          <div className="studio-work__grid">
+            {projects.map((project) => (
+              <article className="studio-project" key={project.number}>
+                <div className="studio-project__image">
+                  <img src={project.image} alt={project.alt} loading="lazy" />
+                </div>
+                <div className="studio-project__caption">
+                  <div>
+                    <h3 className="studio-project__title">{project.title}</h3>
+                    <p className="studio-project__type">{project.type}</p>
+                  </div>
+                  <span className="studio-project__number">{project.number}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="studio-section studio-contact" id="contact">
+        <div className="studio-section__inner studio-contact__inner">
+          <div>
+            <p className="studio-eyebrow">05 / Begin a conversation</p>
+            <h2 className="studio-contact__heading">A place to begin.</h2>
+            <p className="studio-contact__copy">For a new home, a next chapter, or simply a first thought.</p>
+          </div>
+          <Button asChild variant="outline" size="lg" className="studio-contact__button">
+            <a href={`mailto:${studioEmail}?subject=Project%20enquiry`}>
+              Start a conversation <ArrowUpRight aria-hidden="true" />
+            </a>
+          </Button>
+        </div>
+      </section>
+
+      <footer className="studio-footer">
+        <a className="studio-footer__brand" href="#top">{studioName}</a>
+        <span>Architecture &amp; interiors for everyday life.</span>
+        <span>© 2026</span>
+      </footer>
+    </main>
   );
 }

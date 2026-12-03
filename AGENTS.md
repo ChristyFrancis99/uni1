@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep browser-only scroll-sequence orchestration in a dedicated component so canvas, image-cache, and animation lifecycles stay isolated from SSR content.
