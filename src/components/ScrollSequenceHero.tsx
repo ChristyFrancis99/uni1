@@ -423,13 +423,11 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
       <div key={storyBeat} className="sequence-hero__content" data-story-beat={storyBeat}>
         {storyBeat === 0 ? (
           <>
-            <p className="sequence-hero__eyebrow">An architecture &amp; interiors studio</p>
             <h1 className="sequence-hero__title">{studioName}</h1>
             <p className="sequence-hero__tagline">A more considered way to live.</p>
           </>
         ) : storyBeat === 1 ? (
           <>
-            <p className="sequence-hero__eyebrow">01 / The vision</p>
             <h2 className="sequence-hero__story-title">Spaces with a sense of <em>belonging.</em></h2>
             <p className="sequence-hero__description">
               We shape places around the people who inhabit them — where natural light,
@@ -438,7 +436,6 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
           </>
         ) : storyBeat === 2 ? (
           <>
-            <p className="sequence-hero__eyebrow">02 / The details</p>
             <h2 className="sequence-hero__story-title">Every detail has a <em>purpose.</em></h2>
             <p className="sequence-hero__description">
               From the quiet texture of a surface to the way a room opens to its surroundings,
@@ -447,7 +444,6 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
           </>
         ) : storyBeat === 3 ? (
           <>
-            <p className="sequence-hero__eyebrow">03 / Our approach</p>
             <h2 className="sequence-hero__story-title">Designed for the <em>everyday.</em></h2>
             <p className="sequence-hero__description">
               Architecture and interiors work as one — balancing beauty, function and
@@ -456,7 +452,6 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
           </>
         ) : (
           <>
-            <p className="sequence-hero__eyebrow">Continue the journey</p>
             <h2 className="sequence-hero__story-title">Get to know <em>Uni Design.</em></h2>
             <p className="sequence-hero__description">
               Explore our studio, discover what we do and see the spaces we've brought to life.
