@@ -360,15 +360,6 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
       />
       <div className="sequence-hero__scrim" aria-hidden="true" />
       <header className="sequence-hero__header">
-        <a className="studio-wordmark" href="#top" aria-label={`${studioName} home`}>
-          <span className="studio-wordmark__seal" aria-hidden="true">
-            {studioName.charAt(0)}
-          </span>
-          <span className="studio-wordmark__name">
-            {studioName}
-            <span className="studio-wordmark__descriptor">Architecture &amp; interiors</span>
-          </span>
-        </a>
         {navPortalTarget
           ? createPortal(
               <nav
@@ -419,15 +410,18 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
       </header>
 
       <div className="sequence-hero__content">
-        <p className="sequence-hero__eyebrow">Independent architecture &amp; interiors</p>
-        <h1 className="sequence-hero__title">Light &amp; Linearity</h1>
+        <p className="sequence-hero__eyebrow">An architecture &amp; interiors studio</p>
+        <h1 className="sequence-hero__title">Uni Design</h1>
         <p className="sequence-hero__description">
-          Spaces shaped by the light within, and the everyday rituals that make a place feel like home.
+          Thoughtful spaces shaped by light, material and the rhythms of everyday life.
+        </p>
+        <p className="sequence-hero__supporting">
+          Architecture <span aria-hidden="true">·</span> Interiors <span aria-hidden="true">·</span> A considered way of living
         </p>
       </div>
 
       <div className="sequence-hero__bottom">
-        <span className="sequence-hero__index">Residential · Interiors · Architecture</span>
+        <span className="sequence-hero__index">Places made to feel like home</span>
         <span className="sequence-hero__scroll-mark" aria-label="Scroll to explore">
           Scroll <span className="sequence-hero__scroll-line" aria-hidden="true" />
         </span>
