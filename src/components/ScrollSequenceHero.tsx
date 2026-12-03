@@ -288,7 +288,9 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
       <div className="sequence-hero__scrim" aria-hidden="true" />
       <header className="sequence-hero__header">
         <a className="studio-wordmark" href="#top" aria-label={`${studioName} home`}>
-          <span className="studio-wordmark__seal" aria-hidden="true">F</span>
+          <span className="studio-wordmark__seal" aria-hidden="true">
+            {studioName.charAt(0)}
+          </span>
           <span className="studio-wordmark__name">
             {studioName}
             <span className="studio-wordmark__descriptor">Architecture &amp; interiors</span>

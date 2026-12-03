@@ -80,13 +80,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Forma House | Architecture & Interiors" },
+      { title: "Uni Design | Architecture & Interiors" },
       {
         name: "description",
         content: "An independent architecture and interiors studio for considered living.",
       },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Forma House | Architecture & Interiors" },
+      { property: "og:title", content: "Uni Design | Architecture & Interiors" },
       {
         property: "og:description",
         content: "An independent architecture and interiors studio for considered living.",

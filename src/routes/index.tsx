@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ScrollSequenceHero } from "@/components/ScrollSequenceHero";
 import { SEQUENCE_FRAME_URLS } from "@/lib/sequence-frame-assets";
 
-const studioName = "Forma House";
+const studioName = "Uni Design";
 const studioEmail = "hello@yourstudio.com";
 
 const services = [
@@ -57,13 +57,13 @@ const projects = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Forma House — Considered Architecture & Interiors" },
+      { title: "Uni Design — Considered Architecture & Interiors" },
       {
         name: "description",
         content:
-          "Forma House is an independent architecture and interiors studio shaping thoughtful places for everyday life.",
+          "Uni Design is an independent architecture and interiors studio shaping thoughtful places for everyday life.",
       },
-      { property: "og:title", content: "Forma House — Considered Architecture & Interiors" },
+      { property: "og:title", content: "Uni Design — Considered Architecture & Interiors" },
       {
         property: "og:description",
         content:
