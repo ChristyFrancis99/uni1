@@ -213,6 +213,8 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
       canvas.width = Math.max(1, Math.round(canvasWidth * pixelRatio));
       canvas.height = Math.max(1, Math.round(canvasHeight * pixelRatio));
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = "high";
       requestDraw();
     };
 
