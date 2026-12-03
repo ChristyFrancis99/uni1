@@ -767,11 +767,27 @@ html.lenis body {
 .studio-services__editorial {
   display: grid;
   grid-template-columns: minmax(19rem, 0.92fr) minmax(0, 1.08fr);
-  align-items: center;
-  gap: clamp(2.5rem, 7vw, 7rem);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  column-gap: clamp(2.5rem, 7vw, 7rem);
+  row-gap: clamp(2rem, 4vw, 3.5rem);
 }
 
-.studio-services__left {
+.studio-services__header {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.studio-services__list {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.studio-services__visual {
+  grid-column: 2;
+  grid-row: 2;
   min-width: 0;
 }
 
@@ -1075,11 +1091,27 @@ html.lenis body {
 
   .studio-services__editorial {
     grid-template-columns: minmax(17rem, 0.9fr) minmax(0, 1.1fr);
-    gap: 2rem;
+    column-gap: 2rem;
   }
 }
 
 @media (max-width: 640px) {
+  .studio-services__editorial {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    row-gap: 2rem;
+  }
+
+  .studio-services__header,
+  .studio-services__list,
+  .studio-services__visual {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .studio-services__visual {
+    order: 3;
+  }
   .studio-wordmark {
     top: 1rem;
     left: 1rem;
