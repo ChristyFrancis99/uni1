@@ -381,6 +381,9 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
                 data-active-section={activeNavSection}
               >
                 <span className="sequence-hero__nav-indicator" aria-hidden="true" />
+                <a className="sequence-hero__nav-logo" href="#top" aria-label="Uni Design Group home" onClick={(event) => navigateToSection(event, "top", "home")}>
+                  <img src="/uni-logo.svg" alt="Uni Design Group" />
+                </a>
                 <a
                   href="#top"
                   aria-current={activeNavSection === "home" ? "location" : undefined}
