@@ -17,7 +17,7 @@ A cinematic architecture and interiors portfolio featuring a scroll-controlled i
 Install dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 Start the development server:
@@ -46,4 +46,10 @@ npm test
 
 ## Image sequence
 
-Place the numbered frame asset manifests and their corresponding image files in `src/assets/sequence/`. The sequence loader sorts the frame assets by their frame number.
+The scroll-controlled hero uses 84 numbered PNG frames stored in `public/frames/`:
+
+- `ezgif-frame-001.png` through `ezgif-frame-084.png`
+- The public URLs are generated in `src/lib/sequence-frame-assets.ts` and served from `/frames/`.
+- The test suite checks the expected frame count and URL naming.
+
+Keep the filenames zero-padded to three digits so the frame sequence remains in order.
