@@ -26,6 +26,8 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
   const [hasCanvasFrame, setHasCanvasFrame] = useState(false);
   const [loadingDone, setLoadingDone] = useState(false);
   const [activeNavSection, setActiveNavSection] = useState<ActiveNavSection>("home");
+  const [storyBeat, setStoryBeat] = useState(0);
+  const storyBeatRef = useRef(0);
   const [navPortalTarget, setNavPortalTarget] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -294,6 +296,15 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
               playhead.progress,
               SEQUENCE_FRAME_URLS.length,
             );
+            const nextStoryBeat =
+              playhead.progress < 0.16 ? 0 :
+              playhead.progress < 0.38 ? 1 :
+              playhead.progress < 0.63 ? 2 :
+              playhead.progress < 0.84 ? 3 : 4;
+            if (nextStoryBeat !== storyBeatRef.current) {
+              storyBeatRef.current = nextStoryBeat;
+              setStoryBeat(nextStoryBeat);
+            }
             requestDraw();
           },
           scrollTrigger: {
@@ -409,21 +420,52 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
           : null}
       </header>
 
-      <div className="sequence-hero__content">
-        <p className="sequence-hero__eyebrow">Architecture shaped around the way you live</p>
-        <h1 className="sequence-hero__title">{studioName}</h1>
-        <p className="sequence-hero__tagline">Spaces that feel like they belong.</p>
-        <p className="sequence-hero__description">
-          From the first line of a plan to the warmth of the final detail, we bring architecture,
-          interiors and everyday rituals into quiet balance.
-        </p>
-        <p className="sequence-hero__supporting">
-          Residential architecture <span aria-hidden="true">·</span> Thoughtful interiors
-          <span aria-hidden="true">·</span> Considered renovation
-        </p>
-        <a className="sequence-hero__cta" href="#studio">
-          Discover the studio <span aria-hidden="true">↗</span>
-        </a>
+      <div className="sequence-hero__content" data-story-beat={storyBeat}>
+        {storyBeat === 0 ? (
+          <>
+            <p className="sequence-hero__eyebrow">An architecture &amp; interiors studio</p>
+            <h1 className="sequence-hero__title">{studioName}</h1>
+            <p className="sequence-hero__tagline">A more considered way to live.</p>
+          </>
+        ) : storyBeat === 1 ? (
+          <>
+            <p className="sequence-hero__eyebrow">01 / The vision</p>
+            <h2 className="sequence-hero__story-title">Spaces with a sense of <em>belonging.</em></h2>
+            <p className="sequence-hero__description">
+              We shape places around the people who inhabit them — where natural light,
+              honest materials and thoughtful proportions come together.
+            </p>
+          </>
+        ) : storyBeat === 2 ? (
+          <>
+            <p className="sequence-hero__eyebrow">02 / The details</p>
+            <h2 className="sequence-hero__story-title">Every detail has a <em>purpose.</em></h2>
+            <p className="sequence-hero__description">
+              From the quiet texture of a surface to the way a room opens to its surroundings,
+              considered decisions create spaces that feel effortless.
+            </p>
+          </>
+        ) : storyBeat === 3 ? (
+          <>
+            <p className="sequence-hero__eyebrow">03 / Our approach</p>
+            <h2 className="sequence-hero__story-title">Designed for the <em>everyday.</em></h2>
+            <p className="sequence-hero__description">
+              Architecture and interiors work as one — balancing beauty, function and
+              the small rituals that make a house feel like home.
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="sequence-hero__eyebrow">Continue the journey</p>
+            <h2 className="sequence-hero__story-title">Get to know <em>Uni Design.</em></h2>
+            <p className="sequence-hero__description">
+              Explore our studio, discover what we do and see the spaces we've brought to life.
+            </p>
+            <a className="sequence-hero__cta" href="#studio">
+              Discover the studio <span aria-hidden="true">↗</span>
+            </a>
+          </>
+        )}
       </div>
 
       <div className="sequence-hero__bottom">
