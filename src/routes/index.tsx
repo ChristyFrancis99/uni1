@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowDownRight, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollSequenceHero } from "@/components/ScrollSequenceHero";
@@ -12,21 +13,29 @@ const services = [
     number: "01",
     title: "Architecture",
     description: "New homes and thoughtful alterations, shaped around light, site and daily life.",
+    image: SEQUENCE_FRAME_URLS[12] ?? "",
+    alt: "Contemporary home framed by its landscape",
   },
   {
     number: "02",
     title: "Interiors",
     description: "Calm, tactile rooms with a considered relationship between material and use.",
+    image: SEQUENCE_FRAME_URLS[34] ?? "",
+    alt: "Warm, natural interior with considered materials",
   },
   {
     number: "03",
     title: "Renovation",
     description: "A careful reworking of what is already there, making space for what comes next.",
+    image: SEQUENCE_FRAME_URLS[55] ?? "",
+    alt: "Renovated residence opening toward the garden",
   },
   {
     number: "04",
     title: "Spatial direction",
     description: "Early-stage guidance for the shape, feeling and potential of a place.",
+    image: SEQUENCE_FRAME_URLS[73] ?? "",
+    alt: "Architectural study of a calm, light-filled space",
   },
 ];
 
@@ -77,6 +86,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [activeService, setActiveService] = useState(0);
+  const selectedService = services[activeService];
+
   return (
     <main className="studio-site">
       <ScrollSequenceHero studioName={studioName} />
@@ -134,27 +146,50 @@ function Index() {
 
       <section className="studio-section studio-services" id="services">
         <div className="studio-section__inner">
-          <div className="studio-services__header">
-            <div>
+          <div className="studio-services__editorial">
+            <div className="studio-services__left">
               <p className="studio-eyebrow">03 / What we do</p>
               <h2 className="studio-section-title">Considered from the outset.</h2>
+              <p className="studio-services__intro">
+                From a first sketch to the last detail, each part of the process stays connected
+                to the whole.
+              </p>
+              <div className="studio-services__list" aria-label="Our services">
+                {services.map((service, index) => (
+                  <button
+                    className={`studio-service${activeService === index ? " is-active" : ""}`}
+                    key={service.number}
+                    type="button"
+                    aria-pressed={activeService === index}
+                    onMouseEnter={() => setActiveService(index)}
+                    onFocus={() => setActiveService(index)}
+                    onClick={() => setActiveService(index)}
+                  >
+                    <span className="studio-service__number">{service.number}</span>
+                    <span className="studio-service__title">{service.title}</span>
+                    <span className="studio-service__mark" aria-hidden="true">
+                      <MoveUpRight />
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
-            <p className="studio-section-aside">
-              From a first sketch to the last detail, each part of the process stays connected to
-              the whole.
-            </p>
-          </div>
-          <div className="studio-services__list">
-            {services.map((service) => (
-              <article className="studio-service" key={service.number}>
-                <span className="studio-service__number">{service.number}</span>
-                <h3 className="studio-service__title">{service.title}</h3>
-                <p className="studio-service__description">{service.description}</p>
-                <span className="studio-service__mark" aria-hidden="true">
-                  <MoveUpRight />
-                </span>
-              </article>
-            ))}
+            <div className="studio-services__visual" aria-live="polite">
+              <div className="studio-services__image-wrap">
+                <img
+                  key={selectedService.number}
+                  className="studio-services__image"
+                  src={selectedService.image}
+                  alt={selectedService.alt}
+                  loading="lazy"
+                />
+                <span className="studio-services__image-index">{selectedService.number} / 04</span>
+              </div>
+              <div className="studio-services__caption">
+                <h3>{selectedService.title}</h3>
+                <p>{selectedService.description}</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
