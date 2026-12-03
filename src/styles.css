@@ -764,29 +764,28 @@ html.lenis body {
   content: "";
 }
 
-.studio-services__header,
-.studio-work__header {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: 3rem;
+.studio-services__editorial {
+  display: grid;
+  grid-template-columns: minmax(19rem, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
 }
 
-.studio-section-title {
-  max-width: 12ch;
-  margin: 1rem 0 0;
-  font-family: var(--font-display);
-  font-size: 4.75rem;
-  font-weight: 400;
-  line-height: 0.98;
+.studio-services__left {
+  min-width: 0;
 }
 
-.studio-section-aside {
-  max-width: 19rem;
-  margin: 0 0 0.2rem;
+.studio-services .studio-section-title {
+  max-width: 10ch;
+  margin-top: 1.25rem;
+  font-size: clamp(3.5rem, 5.4vw, 5.4rem);
+}
+
+.studio-services__intro {
+  max-width: 27rem;
+  margin: 1.5rem 0 2.5rem;
   color: var(--studio-muted);
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   line-height: 1.8;
 }
 
@@ -796,48 +795,118 @@ html.lenis body {
 
 .studio-service {
   display: grid;
-  grid-template-columns: 3.5rem minmax(12rem, 1fr) minmax(15rem, 0.8fr) 2rem;
+  width: 100%;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 2.5rem;
   align-items: center;
-  gap: 1.25rem;
-  min-height: 6.4rem;
+  gap: 1.1rem;
+  min-height: 5.35rem;
+  padding: 0 0.8rem;
+  border: 0;
   border-bottom: 1px solid var(--studio-line);
+  background: transparent;
+  color: var(--studio-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 220ms ease, padding 220ms ease;
+}
+
+.studio-service.is-active {
+  padding-inline: 1rem;
+  border-radius: 0.8rem;
+  background: color-mix(in oklab, var(--studio-line) 62%, var(--studio-paper));
 }
 
 .studio-service__number {
   color: var(--studio-clay);
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 500;
 }
 
 .studio-service__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 2.15rem;
-  font-weight: 500;
-  line-height: 1.1;
-}
-
-.studio-service__description {
-  max-width: 27rem;
-  margin: 0;
-  color: var(--studio-muted);
-  font-size: 0.8rem;
-  line-height: 1.7;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.15;
 }
 
 .studio-service__mark {
   display: grid;
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 2.35rem;
+  height: 2.35rem;
   place-items: center;
-  border: 1px solid var(--studio-line);
   border-radius: 50%;
-  color: var(--studio-leaf);
+  background: var(--studio-ink);
+  color: var(--hero-foreground);
+  transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.studio-service.is-active .studio-service__mark {
+  background: var(--studio-clay);
+  color: var(--hero-foreground);
+  transform: rotate(0deg);
 }
 
 .studio-service__mark svg {
-  width: 0.9rem;
-  height: 0.9rem;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.studio-services__visual {
+  min-width: 0;
+}
+
+.studio-services__image-wrap {
+  position: relative;
+  aspect-ratio: 1.18 / 1;
+  overflow: hidden;
+  background: var(--studio-paper-alt);
+}
+
+.studio-services__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: service-image-arrive 450ms ease both;
+}
+
+.studio-services__image-index {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.55rem 0.7rem;
+  background: color-mix(in oklab, var(--studio-ink) 68%, transparent);
+  color: var(--hero-foreground);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.studio-services__caption {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.65fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-top: 1.2rem;
+}
+
+.studio-services__caption h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+
+.studio-services__caption p {
+  max-width: 26rem;
+  margin: 0;
+  color: var(--studio-muted);
+  font-size: 0.78rem;
+  line-height: 1.75;
+}
+
+@keyframes service-image-arrive {
+  from { opacity: 0.45; transform: scale(1.015); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .studio-work {
