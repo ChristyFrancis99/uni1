@@ -95,7 +95,6 @@ function Index() {
 
       <section className="studio-section studio-intro" id="studio">
         <div className="studio-section__inner">
-          <p className="studio-eyebrow">01 / The studio</p>
           <div className="studio-intro__grid">
             <h2 className="studio-heading">
               More room
@@ -129,7 +128,6 @@ function Index() {
           />
         </div>
         <div className="studio-philosophy__content">
-          <p className="studio-eyebrow">02 / A point of view</p>
           <h2 className="studio-philosophy__heading">
             Space for the
             <br />
@@ -148,7 +146,6 @@ function Index() {
         <div className="studio-section__inner">
           <div className="studio-services__editorial">
             <div className="studio-services__header">
-              <p className="studio-eyebrow">03 / What we do</p>
               <h2 className="studio-section-title">Considered from the outset.</h2>
               <p className="studio-services__intro">
                 From a first sketch to the last detail, each part of the process stays connected
@@ -198,7 +195,6 @@ function Index() {
         <div className="studio-section__inner">
           <div className="studio-work__header">
             <div>
-              <p className="studio-eyebrow">04 / Selected work</p>
               <h2 className="studio-section-title">A study in living well.</h2>
             </div>
             <p className="studio-section-aside">
@@ -228,7 +224,6 @@ function Index() {
       <section className="studio-section studio-contact" id="contact">
         <div className="studio-section__inner studio-contact__inner">
           <div>
-            <p className="studio-eyebrow">05 / Begin a conversation</p>
             <h2 className="studio-contact__heading">A place to begin.</h2>
             <p className="studio-contact__copy">For a new home, a next chapter, or simply a first thought.</p>
           </div>
