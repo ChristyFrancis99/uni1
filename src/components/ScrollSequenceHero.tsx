@@ -410,14 +410,20 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
       </header>
 
       <div className="sequence-hero__content">
-        <p className="sequence-hero__eyebrow">An architecture &amp; interiors studio</p>
-        <h1 className="sequence-hero__title">Uni Design</h1>
+        <p className="sequence-hero__eyebrow">Architecture shaped around the way you live</p>
+        <h1 className="sequence-hero__title">{studioName}</h1>
+        <p className="sequence-hero__tagline">Spaces that feel like they belong.</p>
         <p className="sequence-hero__description">
-          Thoughtful spaces shaped by light, material and the rhythms of everyday life.
+          From the first line of a plan to the warmth of the final detail, we bring architecture,
+          interiors and everyday rituals into quiet balance.
         </p>
         <p className="sequence-hero__supporting">
-          Architecture <span aria-hidden="true">·</span> Interiors <span aria-hidden="true">·</span> A considered way of living
+          Residential architecture <span aria-hidden="true">·</span> Thoughtful interiors
+          <span aria-hidden="true">·</span> Considered renovation
         </p>
+        <a className="sequence-hero__cta" href="#studio">
+          Discover the studio <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
       <div className="sequence-hero__bottom">
