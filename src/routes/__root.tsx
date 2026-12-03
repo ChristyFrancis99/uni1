@@ -85,7 +85,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "description",
         content: "An independent architecture and interiors studio for considered living.",
       },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "Uni Design | Architecture & Interiors" },
       {
         property: "og:description",
