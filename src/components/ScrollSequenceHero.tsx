@@ -10,7 +10,7 @@ interface ScrollSequenceHeroProps {
   studioName: string;
 }
 
-type ActiveNavSection = "home" | "projects" | "studio" | "contact";
+type ActiveNavSection = "home" | "studio" | "services" | "projects" | "contact";
 
 interface SmoothScrollController {
   scrollTo: (target: HTMLElement, options?: { duration?: number }) => void;
@@ -37,7 +37,7 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
       { id: "top", navSection: "home" },
       { id: "studio", navSection: "studio" },
       { id: "approach", navSection: "studio" },
-      { id: "services", navSection: "studio" },
+      { id: "services", navSection: "services" },
       { id: "work", navSection: "projects" },
       { id: "contact", navSection: "contact" },
     ];
@@ -385,18 +385,25 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
                   Home
                 </a>
                 <a
-                  href="#work"
-                  aria-current={activeNavSection === "projects" ? "location" : undefined}
-                  onClick={(event) => navigateToSection(event, "work", "projects")}
-                >
-                  Projects
-                </a>
-                <a
                   href="#studio"
                   aria-current={activeNavSection === "studio" ? "location" : undefined}
                   onClick={(event) => navigateToSection(event, "studio", "studio")}
                 >
                   Studio
+                </a>
+                <a
+                  href="#services"
+                  aria-current={activeNavSection === "services" ? "location" : undefined}
+                  onClick={(event) => navigateToSection(event, "services", "services")}
+                >
+                  Services
+                </a>
+                <a
+                  href="#work"
+                  aria-current={activeNavSection === "projects" ? "location" : undefined}
+                  onClick={(event) => navigateToSection(event, "work", "projects")}
+                >
+                  Projects
                 </a>
                 <a
                   href="#contact"
