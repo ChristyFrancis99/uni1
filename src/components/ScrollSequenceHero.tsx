@@ -420,7 +420,7 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
           : null}
       </header>
 
-      <div className="sequence-hero__content" data-story-beat={storyBeat}>
+      <div key={storyBeat} className="sequence-hero__content" data-story-beat={storyBeat}>
         {storyBeat === 0 ? (
           <>
             <p className="sequence-hero__eyebrow">An architecture &amp; interiors studio</p>
