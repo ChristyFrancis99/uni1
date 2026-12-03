@@ -446,6 +446,30 @@ html.lenis body {
   color: var(--studio-leaf-pale);
 }
 
+.sequence-hero__story-title {
+  max-width: 13ch;
+  margin: 1.1rem auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 7.2vw, 6.6rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.sequence-hero__story-title em {
+  color: var(--studio-leaf-pale);
+  font-weight: 400;
+}
+
+.sequence-hero__content[data-story-beat] {
+  animation: hero-story-arrive 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes hero-story-arrive {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 18px)); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
 .sequence-hero__cta {
   display: inline-flex;
   align-items: center;
@@ -1017,6 +1041,11 @@ html.lenis body {
   .sequence-hero__tagline {
     margin-top: 0.65rem;
     font-size: 1.3rem;
+  }
+
+  .sequence-hero__story-title {
+    max-width: 12ch;
+    font-size: clamp(2.8rem, 11vw, 4.2rem);
   }
 
   .sequence-hero__description {
