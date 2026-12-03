@@ -463,10 +463,6 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
         )}
       </div>
 
-      <div className="sequence-hero__bottom">
-        <span className="sequence-hero__index">Places made to feel like home</span>
-      </div>
-
       {!loadingDone && (
         <div className="sequence-hero__loading" aria-live="polite">
           <div className="sequence-hero__loading-copy">
