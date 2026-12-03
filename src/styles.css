@@ -331,8 +331,8 @@ html.lenis body {
   left: 50%;
   z-index: 1000;
   display: grid;
-  width: min(25rem, calc(100vw - 3rem));
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(31rem, calc(100vw - 2rem));
+  grid-template-columns: 0.8fr repeat(5, minmax(0, 1fr));
   padding: 0.3rem;
   transform: translateX(-50%);
   isolation: isolate;
@@ -350,7 +350,7 @@ html.lenis body {
   top: 0.3rem;
   bottom: 0.3rem;
   left: 0.3rem;
-  width: calc((100% - 0.6rem) / 5);
+  width: calc((100% - 0.6rem) / 6);
   border-radius: 999px;
   background: var(--nav-glass-indicator);
   box-shadow: var(--nav-indicator-shadow);
@@ -358,19 +358,41 @@ html.lenis body {
 }
 
 .sequence-hero__nav[data-active-section="studio"] .sequence-hero__nav-indicator {
-  transform: translateX(100%);
-}
-
-.sequence-hero__nav[data-active-section="services"] .sequence-hero__nav-indicator {
   transform: translateX(200%);
 }
 
-.sequence-hero__nav[data-active-section="projects"] .sequence-hero__nav-indicator {
+.sequence-hero__nav[data-active-section="services"] .sequence-hero__nav-indicator {
   transform: translateX(300%);
 }
 
-.sequence-hero__nav[data-active-section="contact"] .sequence-hero__nav-indicator {
+.sequence-hero__nav[data-active-section="projects"] .sequence-hero__nav-indicator {
   transform: translateX(400%);
+}
+
+.sequence-hero__nav[data-active-section="contact"] .sequence-hero__nav-indicator {
+  transform: translateX(500%);
+}
+
+.sequence-hero__nav-logo {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.35rem;
+  border-radius: 999px;
+}
+
+.sequence-hero__nav-logo img {
+  display: block;
+  width: 2.2rem;
+  height: 2.2rem;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.sequence-hero__nav-logo:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 .sequence-hero__nav a {
@@ -1130,7 +1152,13 @@ html.lenis body {
 
  .sequence-hero__nav {
     top: 1rem;
-    width: min(22rem, calc(100vw - 2rem));
+    width: min(30rem, calc(100vw - 1rem));
+    padding: 0.25rem;
+  }
+
+  .sequence-hero__nav-logo img {
+    width: 1.8rem;
+    height: 1.8rem;
   }
 
   .sequence-hero__nav a {
