@@ -78,7 +78,7 @@
   --color-studio-leaf: var(--studio-leaf);
   --color-studio-leaf-pale: var(--studio-leaf-pale);
   --color-studio-clay: var(--studio-clay);
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -208,10 +208,16 @@ html.lenis body {
 }
 
 .studio-site {
+  --type-hero: clamp(4rem, 9vw, 7.5rem);
+  --type-section-heading: clamp(3rem, 5.2vw, 4.5rem);
+  --type-subheading: clamp(1.25rem, 1.8vw, 1.5rem);
+  --type-body: 0.95rem;
+  --type-small: 0.72rem;
   min-width: 320px;
   overflow: clip;
   background: var(--studio-paper);
   color: var(--studio-ink);
+  font-family: var(--font-sans);
 }
 
 .studio-site :where(a) {
@@ -643,7 +649,7 @@ html.lenis body {
   max-width: 11ch;
   margin: 0;
   font-family: var(--font-display);
-  font-size: 5.25rem;
+  font-size: var(--type-section-heading);
   font-weight: 400;
   line-height: 0.96;
 }
@@ -729,7 +735,7 @@ html.lenis body {
   max-width: 10ch;
   margin: 1.8rem 0 1.2rem;
   font-family: var(--font-display);
-  font-size: 4.65rem;
+  font-size: var(--type-section-heading);
   font-weight: 400;
   line-height: 0.98;
 }
@@ -794,7 +800,7 @@ html.lenis body {
 .studio-services .studio-section-title {
   max-width: 10ch;
   margin-top: 1.25rem;
-  font-size: clamp(3.5rem, 5.4vw, 5.4rem);
+  font-size: var(--type-section-heading);
 }
 
 .studio-services__intro {
@@ -1010,7 +1016,7 @@ html.lenis body {
   max-width: 12ch;
   margin: 1.2rem 0 0;
   font-family: var(--font-display);
-  font-size: 5.5rem;
+  font-size: var(--type-section-heading);
   font-weight: 400;
   line-height: 0.94;
 }
@@ -1070,7 +1076,7 @@ html.lenis body {
   }
 
   .studio-heading {
-    font-size: 4.6rem;
+    font-size: var(--type-section-heading);
   }
 
   .studio-philosophy {
@@ -1192,7 +1198,7 @@ html.lenis body {
 
   .studio-heading,
   .studio-section-title {
-    font-size: 3.65rem;
+    font-size: var(--type-section-heading);
   }
 
   .studio-philosophy__image {
@@ -1204,7 +1210,7 @@ html.lenis body {
   }
 
   .studio-philosophy__heading {
-    font-size: 3.5rem;
+    font-size: var(--type-section-heading);
   }
 
   .studio-services__header,
@@ -1259,7 +1265,7 @@ html.lenis body {
   }
 
   .studio-contact__heading {
-    font-size: 4rem;
+    font-size: var(--type-section-heading);
   }
 
   .studio-footer {
