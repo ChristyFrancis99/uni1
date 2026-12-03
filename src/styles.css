@@ -437,6 +437,47 @@ html.lenis body {
   line-height: 0.95;
 }
 
+.sequence-hero__tagline {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--studio-leaf-pale);
+}
+
+.sequence-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.65rem;
+  padding: 0.78rem 1.15rem;
+  border: 1px solid color-mix(in oklab, var(--hero-foreground) 68%, transparent);
+  border-radius: 999px;
+  color: var(--hero-foreground);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.sequence-hero__cta:hover {
+  border-color: var(--hero-foreground);
+  background: var(--hero-foreground);
+  color: var(--studio-ink);
+}
+
+.sequence-hero__cta span {
+  font-size: 0.95rem;
+  transition: transform 180ms ease;
+}
+
+.sequence-hero__cta:hover span {
+  transform: translate(2px, -2px);
+}
+
 .sequence-hero__description {
   max-width: 34rem;
   margin: 1.35rem auto 0;
@@ -973,17 +1014,29 @@ html.lenis body {
     font-size: clamp(3.5rem, 15vw, 5rem);
   }
 
+  .sequence-hero__tagline {
+    margin-top: 0.65rem;
+    font-size: 1.3rem;
+  }
+
   .sequence-hero__description {
     max-width: 23rem;
-    margin-top: 1rem;
-    font-size: 0.86rem;
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    line-height: 1.65;
   }
 
   .sequence-hero__supporting {
-    gap: 0.45rem;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.06em;
+  }
+
+  .sequence-hero__cta {
     margin-top: 1rem;
-    font-size: 0.58rem;
-    letter-spacing: 0.08em;
+    padding: 0.68rem 1rem;
+    font-size: 0.63rem;
   }
 
   .sequence-hero__bottom {
