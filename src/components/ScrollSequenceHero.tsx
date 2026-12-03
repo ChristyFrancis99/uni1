@@ -465,9 +465,6 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
 
       <div className="sequence-hero__bottom">
         <span className="sequence-hero__index">Places made to feel like home</span>
-        <span className="sequence-hero__scroll-mark" aria-label="Scroll to explore">
-          Scroll <span className="sequence-hero__scroll-line" aria-hidden="true" />
-        </span>
       </div>
 
       {!loadingDone && (
