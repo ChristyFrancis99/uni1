@@ -211,16 +211,32 @@ function Index() {
       </section>
 
       <section className="studio-section studio-contact" id="contact">
+        <div className="studio-contact__backdrop" aria-hidden="true" />
         <div className="studio-section__inner studio-contact__inner">
-          <div>
-            <h2 className="studio-contact__heading">A place to begin.</h2>
-            <p className="studio-contact__copy">For a new home, a next chapter, or simply a first thought.</p>
+          <div className="studio-contact__content">
+            <p className="studio-contact__eyebrow">LET’S MAKE SOMETHING MEANINGFUL</p>
+            <h2 className="studio-contact__heading">A place to begin.<br />A home to belong to.</h2>
+            <p className="studio-contact__copy">
+              Whether you’re imagining a new home, rethinking a room, or ready to give an existing
+              space a new chapter, we’d love to hear what you have in mind.
+            </p>
+            <div className="studio-contact__details">
+              <span>Thoughtful architecture</span>
+              <span aria-hidden="true">·</span>
+              <span>Considered interiors</span>
+              <span aria-hidden="true">·</span>
+              <span>Made around you</span>
+            </div>
           </div>
-          <Button asChild variant="outline" size="lg" className="studio-contact__button">
-            <a href={`mailto:${studioEmail}?subject=Project%20enquiry`}>
-              Start a conversation <ArrowUpRight aria-hidden="true" />
-            </a>
-          </Button>
+          <div className="studio-contact__action">
+            <span className="studio-contact__note">Have a project in mind?</span>
+            <Button asChild variant="outline" size="lg" className="studio-contact__button">
+              <a href={`mailto:${studioEmail}?subject=Project%20enquiry`}>
+                Start a conversation <ArrowUpRight aria-hidden="true" />
+              </a>
+            </Button>
+            <a className="studio-contact__email" href={`mailto:${studioEmail}`}>{studioEmail}</a>
+          </div>
         </div>
       </section>
 
