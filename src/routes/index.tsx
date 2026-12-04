@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, MoveUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollSequenceHero } from "@/components/ScrollSequenceHero";
 import { SEQUENCE_FRAME_URLS } from "@/lib/sequence-frame-assets";
@@ -163,33 +163,18 @@ function Index() {
                   key={service.number}
                   type="button"
                   aria-pressed={activeService === index}
+                  style={{ backgroundImage: `linear-gradient(90deg, rgba(17, 17, 15, 0.72), rgba(17, 17, 15, 0.22)), url("${service.image}")` }}
                   onMouseEnter={() => setActiveService(index)}
                   onFocus={() => setActiveService(index)}
                   onClick={() => setActiveService(index)}
                 >
-                  <span className="studio-service__number">{service.number}</span>
+                  <span className="studio-service__description">{service.description}</span>
                   <span className="studio-service__title">{service.title}</span>
                   <span className="studio-service__mark" aria-hidden="true">
-                    <MoveUpRight />
+                    <ArrowRight />
                   </span>
                 </button>
               ))}
-            </div>
-            <div className="studio-services__visual" aria-live="polite">
-              <div className="studio-services__image-wrap">
-                <img
-                  key={selectedService.number}
-                  className="studio-services__image"
-                  src={selectedService.image}
-                  alt={selectedService.alt}
-                  loading="lazy"
-                />
-                <span className="studio-services__image-index">{selectedService.number} / 04</span>
-              </div>
-              <div className="studio-services__caption">
-                <h3>{selectedService.title}</h3>
-                <p>{selectedService.description}</p>
-              </div>
             </div>
           </div>
         </div>
