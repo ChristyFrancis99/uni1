@@ -1111,7 +1111,7 @@ html.lenis body {
   position: absolute;
   z-index: -2;
   inset: 0;
-  background-image: url("/contact-bg.jpg");
+  background-image: url("/contact-bg.png");
   background-position: center 54%;
   background-size: cover;
   transform: scale(1.015);
