@@ -146,7 +146,7 @@ function Index() {
         <div className="studio-section__inner">
           <div className="studio-services__editorial">
             <div className="studio-services__header">
-              <h2 className="studio-section-title">Considered from the outset.</h2>
+              <h2 className="studio-section-title">\n                Considered from\n                <br />\n                the outset.\n              </h2>
               <p className="studio-services__intro">
                 From a first sketch to the last detail, each part of the process stays connected
                 to the whole.
