@@ -864,6 +864,7 @@ html.lenis body {
   background-position: center 48%;
   background-size: cover;
   color: #f8f6ef;
+  font-family: var(--font-sans);
   text-align: left;
   cursor: pointer;
   isolation: isolate;
