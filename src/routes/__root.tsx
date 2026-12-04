@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import React, { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -126,11 +126,54 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function SiteIntroLoader() {
+  const [isClosing, setIsClosing] = React.useState(false);
+  const [isVisible, setIsVisible] = React.useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsVisible(false);
+      return;
+    }
+
+    const closeTimer = window.setTimeout(() => setIsClosing(true), 3800);
+    return () => window.clearTimeout(closeTimer);
+  }, []);
+
+  if (!isVisible) return null;
+
+  return (
+    <div
+      className={`site-intro-loader${isClosing ? " is-closing" : ""}`}
+      role="status"
+      aria-label="Loading Uni Design"
+      onTransitionEnd={(event) => {
+        if (event.target === event.currentTarget && isClosing) setIsVisible(false);
+      }}
+    >
+      <div className="site-intro-loader__blueprint" aria-hidden="true" />
+      <div className="site-intro-loader__mark">
+        <img src="/uni-logo.svg" alt="Uni Design Group" />
+        <span>DESIGN GROUP</span>
+      </div>
+      <button
+        className="site-intro-loader__skip"
+        type="button"
+        onClick={() => setIsClosing(true)}
+      >
+        Skip intro
+      </button>
+    </div>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
+      {/* The intro sits above the page and lifts away like a shutter when finished. */}
+      <SiteIntroLoader />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
