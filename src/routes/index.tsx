@@ -277,7 +277,6 @@ function Index() {
         <div className="studio-footer__wordmark" aria-label="Uni Design">{studioName}</div>
         <div className="studio-footer__bottom">
           <span>© 2026 {studioName}. Architecture &amp; interiors for everyday life.</span>
-          <span className="studio-footer__signature">Considered from the outset.</span>
         </div>
       </footer>
     </main>
