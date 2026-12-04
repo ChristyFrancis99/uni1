@@ -240,9 +240,45 @@ function Index() {
       </section>
 
       <footer className="studio-footer">
-        <a className="studio-footer__brand" href="#top">{studioName}</a>
-        <span>Architecture &amp; interiors for everyday life.</span>
-        <span>© 2026</span>
+        <div className="studio-footer__top">
+          <div className="studio-footer__statement">
+            <a className="studio-footer__brand" href="#top">{studioName}</a>
+            <p>Thoughtful architecture and interiors, shaped around the way you live.</p>
+            <a className="studio-footer__social" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+              <span className="studio-footer__social-mark" aria-hidden="true">in</span>
+              Follow our studio
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+          <div className="studio-footer__links">
+            <div className="studio-footer__link-group">
+              <span className="studio-footer__eyebrow">Explore</span>
+              <a href="#top">Home</a>
+              <a href="#studio">Studio</a>
+              <a href="#services">Services</a>
+              <a href="#work">Selected work</a>
+            </div>
+            <div className="studio-footer__link-group">
+              <span className="studio-footer__eyebrow">Get in touch</span>
+              <a href="#approach">Our approach</a>
+              <a href="#contact">Contact</a>
+              <a href={`mailto:${studioEmail}`}>{studioEmail}</a>
+            </div>
+          </div>
+          <a className="studio-footer__cta" href={`mailto:${studioEmail}?subject=Project%20enquiry`}>
+            <span className="studio-footer__cta-mark" aria-hidden="true">U</span>
+            <span className="studio-footer__cta-copy">
+              <strong>Have a project in mind?</strong>
+              <small>Let’s make a place feel like yours.</small>
+            </span>
+            <span className="studio-footer__cta-button">Start a conversation <ArrowUpRight aria-hidden="true" /></span>
+          </a>
+        </div>
+        <div className="studio-footer__wordmark" aria-label="Uni Design">{studioName}</div>
+        <div className="studio-footer__bottom">
+          <span>© 2026 {studioName}. Architecture &amp; interiors for everyday life.</span>
+          <span className="studio-footer__signature">Considered from the outset.</span>
+        </div>
       </footer>
     </main>
   );
