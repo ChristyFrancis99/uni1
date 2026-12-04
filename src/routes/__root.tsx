@@ -145,7 +145,7 @@ function SiteIntroLoader() {
     const closeTimer = window.setTimeout(() => {
       introElapsed = true;
       if (pageReady) setIsClosing(true);
-    }, 3800);
+    }, 4050);
 
     if (!pageReady) window.addEventListener("load", closeWhenReady, { once: true });
     return () => {
