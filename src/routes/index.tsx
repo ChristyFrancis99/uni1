@@ -230,11 +230,38 @@ function Index() {
           </div>
           <div className="studio-contact__action">
             <span className="studio-contact__note">Have a project in mind?</span>
-            <Button asChild variant="outline" size="lg" className="studio-contact__button">
-              <a href={`mailto:${studioEmail}?subject=Project%20enquiry`}>
+            <p className="studio-contact__form-intro">Share a few details and we’ll be in touch.</p>
+            <form
+              className="studio-contact__form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const formData = new FormData(event.currentTarget);
+                const name = String(formData.get("name") ?? "").trim();
+                const phone = String(formData.get("phone") ?? "").trim();
+                const email = String(formData.get("email") ?? "").trim();
+                const subject = encodeURIComponent("Project enquiry from " + name);
+                const body = encodeURIComponent(
+                  "Name: " + name + "\nPhone: " + phone + "\nEmail: " + email + "\n\nI'd like to discuss a project."
+                );
+                window.location.href = `mailto:${studioEmail}?subject=${subject}&body=${body}`;
+              }}
+            >
+              <label className="studio-contact__field">
+                <span>Name</span>
+                <input name="name" type="text" autoComplete="name" placeholder="Your full name" required />
+              </label>
+              <label className="studio-contact__field">
+                <span>Phone number</span>
+                <input name="phone" type="tel" autoComplete="tel" placeholder="+91 98765 43210" required />
+              </label>
+              <label className="studio-contact__field">
+                <span>Email address</span>
+                <input name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+              </label>
+              <Button type="submit" variant="outline" size="lg" className="studio-contact__button">
                 Start a conversation <ArrowUpRight aria-hidden="true" />
-              </a>
-            </Button>
+              </Button>
+            </form>
             <a className="studio-contact__email" href={`mailto:${studioEmail}`}>{studioEmail}</a>
           </div>
         </div>
