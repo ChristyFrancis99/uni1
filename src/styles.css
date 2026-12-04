@@ -1328,3 +1328,127 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Branded blueprint intro */
+.site-intro-loader {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #030303;
+  color: #f5f2ea;
+  transform: translateY(0);
+  transition: transform 850ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+.site-intro-loader.is-closing {
+  transform: translateY(-102%);
+  pointer-events: none;
+}
+.site-intro-loader__blueprint {
+  position: absolute;
+  inset: 8% 7%;
+  opacity: 0;
+  background-image:
+    linear-gradient(rgba(242, 205, 33, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 205, 33, 0.12) 1px, transparent 1px),
+    linear-gradient(rgba(245, 242, 234, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 242, 234, 0.12) 1px, transparent 1px);
+  background-size: 8vw 8vw, 8vw 8vw, 2vw 2vw, 2vw 2vw;
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  animation: intro-blueprint-grid 3.8s ease both;
+}
+.site-intro-loader__mark {
+  position: relative;
+  display: flex;
+  width: min(62vw, 540px);
+  min-width: 250px;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  animation: intro-mark-build 3.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.site-intro-loader__mark::before {
+  position: absolute;
+  z-index: 1;
+  inset: -14% -18%;
+  border-top: 1px solid rgba(242, 205, 33, 0.75);
+  border-bottom: 1px solid rgba(245, 242, 234, 0.25);
+  content: "";
+  opacity: 0;
+  animation: intro-blueprint-lines 3.8s ease both;
+  pointer-events: none;
+}
+.site-intro-loader__mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 45vh;
+  object-fit: contain;
+  filter: grayscale(1) brightness(2.8);
+  opacity: 0.82;
+  animation: intro-logo-color 3.8s ease both;
+}
+.site-intro-loader__mark span {
+  color: #f5f2ea;
+  font-size: clamp(0.65rem, 1.3vw, 0.85rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: intro-subtitle 3.8s ease both;
+}
+.site-intro-loader__skip {
+  position: absolute;
+  right: max(1.25rem, 4vw);
+  bottom: max(1.25rem, 4vh);
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(245, 242, 234, 0.35);
+  background: transparent;
+  color: #f5f2ea;
+  font: inherit;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+.site-intro-loader__skip:hover {
+  border-color: #f2cd21;
+  background: rgba(242, 205, 33, 0.1);
+}
+@keyframes intro-blueprint-grid {
+  0%, 8% { opacity: 0; transform: scale(1.04); }
+  24%, 66% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; }
+}
+@keyframes intro-blueprint-lines {
+  0%, 12% { opacity: 0; transform: scaleX(0.1); }
+  32%, 58% { opacity: 1; transform: scaleX(1); }
+  82%, 100% { opacity: 0; transform: scaleX(1); }
+}
+@keyframes intro-mark-build {
+  0% { opacity: 0.08; transform: scale(0.97); filter: blur(2px); }
+  22% { opacity: 0.7; filter: blur(0); }
+  52%, 88% { opacity: 1; transform: scale(1); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@keyframes intro-logo-color {
+  0%, 30% { filter: grayscale(1) brightness(2.8); opacity: 0.8; }
+  56% { filter: grayscale(0.5) sepia(0.8) saturate(1.8) brightness(1.8); opacity: 0.95; }
+  78%, 100% { filter: none; opacity: 1; }
+}
+@keyframes intro-subtitle {
+  0%, 48% { opacity: 0; transform: translateY(8px); }
+  68%, 100% { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 640px) {
+  .site-intro-loader__mark { width: 78vw; }
+  .site-intro-loader__blueprint { inset: 12% 3%; background-size: 16vw 16vw, 16vw 16vw, 4vw 4vw, 4vw 4vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-intro-loader { display: none; }
+}
