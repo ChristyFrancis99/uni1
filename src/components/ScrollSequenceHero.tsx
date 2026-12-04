@@ -141,7 +141,10 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
           nearestDistance = distance;
         }
       }
-      return nearest;
+      // Only substitute an adjacent frame while the exact frame decodes.
+      // Drawing a distant cached frame during fast scrolling makes the sequence look blurry
+      // and visually out of sync with the scroll position.
+      return nearestDistance <= 1 ? nearest : undefined;
     };
 
     const loadBitmap = (index: number): Promise<ImageBitmap | undefined> => {
