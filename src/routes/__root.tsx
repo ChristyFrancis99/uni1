@@ -136,8 +136,22 @@ function SiteIntroLoader() {
       return;
     }
 
-    const closeTimer = window.setTimeout(() => setIsClosing(true), 3800);
-    return () => window.clearTimeout(closeTimer);
+    let pageReady = document.readyState === "complete";
+    let introElapsed = false;
+    const closeWhenReady = () => {
+      pageReady = true;
+      if (introElapsed) setIsClosing(true);
+    };
+    const closeTimer = window.setTimeout(() => {
+      introElapsed = true;
+      if (pageReady) setIsClosing(true);
+    }, 3800);
+
+    if (!pageReady) window.addEventListener("load", closeWhenReady, { once: true });
+    return () => {
+      window.clearTimeout(closeTimer);
+      window.removeEventListener("load", closeWhenReady);
+    };
   }, []);
 
   if (!isVisible) return null;
