@@ -1098,54 +1098,159 @@ html.lenis body {
 
 .studio-contact {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  background: var(--studio-leaf);
-  color: var(--hero-foreground);
+  min-height: 35rem;
+  display: flex;
+  align-items: center;
+  background: var(--studio-ink);
+  color: var(--studio-paper);
+}
+
+.studio-contact__backdrop {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-image: url("/contact-bg.jpg");
+  background-position: center 54%;
+  background-size: cover;
+  transform: scale(1.015);
+}
+
+.studio-contact::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(20 19 16 / 78%) 0%, rgb(20 19 16 / 57%) 52%, rgb(20 19 16 / 38%) 100%),
+    linear-gradient(0deg, rgb(20 19 16 / 38%), transparent 65%);
+  content: "";
 }
 
 .studio-contact__inner {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr auto;
+  width: 100%;
+  grid-template-columns: minmax(0, 1.4fr) minmax(15rem, 0.6fr);
   align-items: end;
-  gap: 2rem;
+  gap: clamp(2.5rem, 8vw, 8rem);
+  padding-block: clamp(5rem, 10vw, 9rem);
 }
 
-.studio-contact .studio-eyebrow {
-  color: color-mix(in oklab, var(--hero-foreground) 76%, transparent);
+.studio-contact__content {
+  max-width: 54rem;
+}
+
+.studio-contact__eyebrow {
+  margin: 0 0 1.5rem;
+  color: var(--studio-paper);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
 }
 
 .studio-contact__heading {
   max-width: 12ch;
-  margin: 1.2rem 0 0;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: var(--type-section-heading);
+  font-size: clamp(3.2rem, 7vw, 7.2rem);
   font-weight: 400;
-  line-height: 0.94;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
 }
 
 .studio-contact__copy {
-  margin: 1rem 0 0;
-  color: color-mix(in oklab, var(--hero-foreground) 82%, transparent);
+  max-width: 38rem;
+  margin: 1.6rem 0 0;
+  color: rgb(248 246 239 / 88%);
   font-size: var(--type-body);
-  line-height: 1.7;
+  line-height: 1.8;
+}
+
+.studio-contact__details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 2rem;
+  color: rgb(248 246 239 / 78%);
+  font-size: 0.72rem;
+  letter-spacing: 0.025em;
+}
+
+.studio-contact__action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid rgb(248 246 239 / 48%);
+  background: rgb(25 25 21 / 24%);
+  backdrop-filter: blur(8px);
+}
+
+.studio-contact__note {
+  color: rgb(248 246 239 / 86%);
+  font-size: 0.85rem;
 }
 
 .studio-contact__button {
-  min-height: 3.15rem;
-  border: 1px solid color-mix(in oklab, var(--hero-foreground) 68%, transparent);
-  background: var(--hero-foreground);
+  min-height: 3.25rem;
+  border: 1px solid var(--studio-paper);
+  background: var(--studio-paper);
   color: var(--studio-ink);
 }
 
 .studio-contact__button:hover {
+  border-color: var(--studio-leaf-pale);
   background: var(--studio-leaf-pale);
 }
 
 .studio-contact__button svg {
   width: 1rem;
   height: 1rem;
+}
+
+.studio-contact__email {
+  color: rgb(248 246 239 / 78%);
+  font-size: 0.78rem;
+  text-underline-offset: 0.2em;
+}
+
+.studio-contact__email:hover {
+  color: var(--studio-paper);
+}
+
+@media (max-width: 760px) {
+  .studio-contact {
+    min-height: auto;
+  }
+
+  .studio-contact__backdrop {
+    background-position: 56% center;
+  }
+
+  .studio-contact::before {
+    background: linear-gradient(90deg, rgb(20 19 16 / 74%), rgb(20 19 16 / 52%)),
+      linear-gradient(0deg, rgb(20 19 16 / 38%), transparent 75%);
+  }
+
+  .studio-contact__inner {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 2.5rem;
+    padding-block: 5rem;
+  }
+
+  .studio-contact__heading {
+    font-size: clamp(3rem, 12vw, 5.4rem);
+  }
+
+  .studio-contact__action {
+    width: 100%;
+    max-width: 26rem;
+    padding: 1.25rem;
+  }
 }
 
 .studio-footer {
