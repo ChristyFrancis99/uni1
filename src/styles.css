@@ -827,7 +827,7 @@ html.lenis body {
 }
 
 .studio-services .studio-section-title {
-  max-width: 10ch;
+  max-width: 15ch;
   margin-top: 1.25rem;
   font-size: var(--type-section-heading);
 }
