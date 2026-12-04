@@ -1074,12 +1074,12 @@ html.lenis body {
 }
 
 .studio-footer {
-  --footer-ink: #f5f2eb;
-  --footer-muted: #a9b5b7;
+  --footer-ink: var(--studio-paper);
+  --footer-muted: color-mix(in oklab, var(--studio-paper) 68%, transparent);
   position: relative;
   overflow: hidden;
   padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.25rem, 7vw, 7.5rem) 1.25rem;
-  background: #1c3037;
+  background: var(--studio-ink);
   color: var(--footer-ink);
 }
 
@@ -1130,7 +1130,7 @@ html.lenis body {
   place-items: center;
   border-radius: 50%;
   background: var(--footer-ink);
-  color: #1c3037;
+  color: var(--studio-ink);
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -1169,7 +1169,7 @@ html.lenis body {
 
 .studio-footer__link-group a:hover,
 .studio-footer__social:hover {
-  color: #72f0c3;
+  color: var(--studio-leaf-pale);
 }
 
 .studio-footer__cta {
@@ -1178,7 +1178,7 @@ html.lenis body {
   align-items: center;
   gap: 0.9rem;
   padding: 0.65rem;
-  border: 1px solid #5bceb0;
+  border: 1px solid var(--studio-leaf);
   border-radius: 0.9rem;
   color: var(--footer-ink);
   transition: background 180ms ease, transform 180ms ease;
@@ -1227,8 +1227,8 @@ html.lenis body {
   gap: 0.45rem;
   padding: 0.75rem 0.9rem;
   border-radius: 999px;
-  background: #72f0c3;
-  color: #183139;
+  background: var(--studio-leaf-pale);
+  color: var(--studio-ink);
   font-size: 0.72rem;
   font-weight: 600;
 }
