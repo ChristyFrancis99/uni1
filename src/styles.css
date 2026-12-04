@@ -1100,7 +1100,8 @@ html.lenis body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: 27rem;
+  height: min(56.25vw, 100vh);
+  min-height: 0;
   display: flex;
   align-items: center;
   background: var(--studio-ink);
@@ -1134,7 +1135,8 @@ html.lenis body {
   grid-template-columns: minmax(0, 1.4fr) minmax(15rem, 0.6fr);
   align-items: end;
   gap: clamp(2.5rem, 8vw, 8rem);
-  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  height: 100%;
+  padding-block: clamp(1.5rem, 3vw, 3rem);
 }
 
 .studio-contact__content {
@@ -1153,7 +1155,7 @@ html.lenis body {
   max-width: 12ch;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 7vw, 7.2rem);
+  font-size: clamp(2.5rem, 5.5vw, 5.5rem);
   font-weight: 400;
   line-height: 0.98;
   letter-spacing: -0.055em;
@@ -1161,7 +1163,7 @@ html.lenis body {
 
 .studio-contact__copy {
   max-width: 38rem;
-  margin: 1.6rem 0 0;
+  margin: 1rem 0 0;
   color: rgb(248 246 239 / 88%);
   font-size: var(--type-body);
   line-height: 1.8;
@@ -1172,7 +1174,7 @@ html.lenis body {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   color: rgb(248 246 239 / 78%);
   font-size: 0.72rem;
   letter-spacing: 0.025em;
@@ -1223,7 +1225,9 @@ html.lenis body {
 
 @media (max-width: 760px) {
   .studio-contact {
-    min-height: auto;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
   }
 
   .studio-contact__backdrop {
