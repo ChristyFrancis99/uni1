@@ -808,6 +808,12 @@ html.lenis body {
   overflow: hidden;
 }
 
+.studio-services .studio-section__inner {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
 .studio-services__editorial {
   display: block;
 }
