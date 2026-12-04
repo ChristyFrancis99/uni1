@@ -165,11 +165,17 @@ function SiteIntroLoader() {
         if (event.target === event.currentTarget && isClosing) setIsVisible(false);
       }}
     >
-      <div className="site-intro-loader__blueprint" aria-hidden="true" />
-      <div className="site-intro-loader__mark">
-        <img src="/uni-logo.svg" alt="Uni Design Group" />
-        <span>DESIGN GROUP</span>
-      </div>
+      <video
+        className="site-intro-loader__video"
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        poster="/uni-logo.svg"
+        aria-label="Uni Design Group blueprint logo animation"
+      >
+        <source src="/uni-intro.mp4" type="video/mp4" />
+      </video>
       <button
         className="site-intro-loader__skip"
         type="button"
