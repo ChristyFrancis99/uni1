@@ -1196,6 +1196,50 @@ html.lenis body {
   font-size: 0.85rem;
 }
 
+.studio-contact__form-intro {
+  margin: -0.5rem 0 0;
+  color: rgb(248 246 239 / 78%);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.studio-contact__form {
+  display: grid;
+  width: 100%;
+  gap: 0.7rem;
+}
+
+.studio-contact__field {
+  display: grid;
+  gap: 0.3rem;
+  color: rgb(248 246 239 / 86%);
+  font-size: 0.72rem;
+}
+
+.studio-contact__field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.55rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgb(248 246 239 / 42%);
+  border-radius: 0;
+  background: rgb(15 15 13 / 30%);
+  color: var(--studio-paper);
+  font: inherit;
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.studio-contact__field input::placeholder {
+  color: rgb(248 246 239 / 52%);
+}
+
+.studio-contact__field input:focus {
+  border-color: var(--studio-paper);
+  background: rgb(15 15 13 / 48%);
+}
+
 .studio-contact__button {
   min-height: 3.25rem;
   border: 1px solid var(--studio-paper);
