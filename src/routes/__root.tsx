@@ -126,74 +126,12 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-function SiteIntroLoader() {
-  const [isClosing, setIsClosing] = React.useState(false);
-  const [isVisible, setIsVisible] = React.useState(true);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setIsVisible(false);
-      return;
-    }
-
-    let pageReady = document.readyState === "complete";
-    let introElapsed = false;
-    const closeWhenReady = () => {
-      pageReady = true;
-      if (introElapsed) setIsClosing(true);
-    };
-    const closeTimer = window.setTimeout(() => {
-      introElapsed = true;
-      if (pageReady) setIsClosing(true);
-    }, 4050);
-
-    if (!pageReady) window.addEventListener("load", closeWhenReady, { once: true });
-    return () => {
-      window.clearTimeout(closeTimer);
-      window.removeEventListener("load", closeWhenReady);
-    };
-  }, []);
-
-  if (!isVisible) return null;
-
-  return (
-    <div
-      className={`site-intro-loader${isClosing ? " is-closing" : ""}`}
-      role="status"
-      aria-label="Loading Uni Design"
-      onTransitionEnd={(event) => {
-        if (event.target === event.currentTarget && isClosing) setIsVisible(false);
-      }}
-    >
-      <video
-        className="site-intro-loader__video"
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        poster="/uni-logo.svg"
-        aria-label="Uni Design Group blueprint logo animation"
-      >
-        <source src="/uni-intro.mp4" type="video/mp4" />
-      </video>
-      <button
-        className="site-intro-loader__skip"
-        type="button"
-        onClick={() => setIsClosing(true)}
-      >
-        Skip intro
-      </button>
-    </div>
-  );
-}
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* The intro sits above the page and lifts away like a shutter when finished. */}
-      <SiteIntroLoader />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
