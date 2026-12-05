@@ -2361,3 +2361,91 @@ html.lenis body {
   .studio-services__slide { flex-basis: 8.5rem; height: 17rem; }
   .studio-services__slide.is-active { flex-basis: 13rem; }
 }
+
+
+/* Services slider refinement: heading above, dynamic copy left, looping track right. */
+.studio-services__heading {
+  padding: clamp(3.5rem, 6vw, 6rem) clamp(1.5rem, 5.5vw, 6rem) 0;
+  max-width: 68rem;
+}
+.studio-services__heading .studio-editorial-kicker {
+  margin: 0 0 1rem; color: var(--studio-muted, #77776d); font-size: .7rem; letter-spacing: .16em;
+}
+.studio-services__heading .studio-section-title {
+  margin: 0 0 1rem; color: var(--studio-ink, #20211c);
+  font-family: var(--font-display); font-size: clamp(3.2rem, 6vw, 6rem);
+  font-weight: 400; letter-spacing: -.055em; line-height: .91;
+}
+.studio-services__heading > p:last-child {
+  max-width: 42rem; margin: 0; color: var(--studio-muted, #66665e);
+  font-size: clamp(.95rem, 1.2vw, 1.08rem); line-height: 1.7;
+}
+.studio-services__slider-layout {
+  grid-template-columns: minmax(15rem, .78fr) minmax(0, 1.5fr);
+  align-items: center; gap: clamp(2rem, 5vw, 5rem);
+  min-height: auto; padding-top: clamp(2.5rem, 4vw, 4rem);
+}
+.studio-services__slider-copy { min-width: 0; padding-bottom: 1rem; }
+.studio-services__selected-title {
+  margin: 0 0 1.2rem; color: var(--studio-ink, #20211c);
+  font-family: var(--font-display); font-size: clamp(2.6rem, 4.5vw, 4.8rem);
+  font-weight: 400; letter-spacing: -.05em; line-height: .95;
+  animation: service-copy-in 420ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.studio-services__slider-copy .studio-services__intro {
+  min-height: 5.2rem;
+  animation: service-copy-in 520ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes service-copy-in {
+  from { opacity: 0; transform: translateY(.65rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.studio-services__slider-viewport {
+  min-width: 0; overflow: hidden; padding: 1rem .25rem 1rem 0;
+}
+.studio-services__slider-track {
+  display: flex; align-items: stretch; gap: clamp(.8rem, 1.6vw, 1.5rem);
+  width: max-content; transition: transform 560ms cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+.studio-services__slider-track.is-resetting { transition: none !important; }
+.studio-services__slide {
+  flex: 0 0 clamp(10rem, 16vw, 14rem);
+  width: clamp(10rem, 16vw, 14rem); height: clamp(17rem, 27vw, 23rem);
+  padding: 1rem; border-radius: .75rem;
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1), filter 350ms ease;
+}
+.studio-services__slide.is-active { flex-basis: clamp(10rem, 16vw, 14rem); transform: translateY(-.45rem); filter: saturate(1.08); }
+.studio-services__slide-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.studio-services__slide-number {
+  width: 2.25rem; height: 2.25rem; border-color: rgb(255 253 247 / 88%);
+  background: rgb(20 20 18 / 18%); backdrop-filter: blur(8px);
+}
+.studio-services__slide-arrow {
+  position: static; flex: 0 0 2.25rem; width: 2.25rem; height: 2.25rem;
+  opacity: 1; transform: none; background: rgb(20 20 18 / 25%); backdrop-filter: blur(8px);
+}
+.studio-services__slide-content { margin-top: auto; }
+.studio-services__slide-title {
+  font-size: clamp(1.4rem, 2vw, 2rem); line-height: 1.02;
+  text-wrap: balance; text-shadow: 0 1px 12px rgb(0 0 0 / 25%);
+}
+.studio-services__slide-description { display: none; }
+.studio-services__slide.is-active::before { background: rgb(15 15 13 / 12%); }
+@media (max-width: 900px) {
+  .studio-services__slider-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-right: 1.5rem; }
+  .studio-services__slider-copy { max-width: 38rem; }
+  .studio-services__slider-viewport { margin-right: -1.5rem; }
+  .studio-services__slide { height: 20rem; }
+}
+@media (max-width: 640px) {
+  .studio-services__heading { padding: 3.5rem 1.25rem 0; }
+  .studio-services__heading .studio-section-title { font-size: clamp(3rem, 14vw, 4.5rem); }
+  .studio-services__slider-layout { padding: 2rem 1.25rem 3.5rem; gap: 1.25rem; }
+  .studio-services__slider-copy .studio-services__intro { min-height: 0; }
+  .studio-services__slider-viewport { margin-right: -1.25rem; }
+  .studio-services__slide { flex-basis: 10rem; width: 10rem; height: 17rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-services__slider-track, .studio-services__slide, .studio-services__selected-title, .studio-services__slider-copy .studio-services__intro { animation: none; transition: none; }
+}
