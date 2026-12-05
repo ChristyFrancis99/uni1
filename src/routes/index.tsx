@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollSequenceHero } from "@/components/ScrollSequenceHero";
@@ -88,11 +88,15 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [isCarouselResetting, setIsCarouselResetting] = useState(false);
+  const [carouselOffset, setCarouselOffset] = useState(0);
   const sliderTrackRef = useRef<HTMLDivElement>(null);
   const selectedService = services[carouselIndex % services.length];
-  const carouselOffset = sliderTrackRef.current && sliderTrackRef.current.children[carouselIndex]
-    ? (sliderTrackRef.current.children[carouselIndex] as HTMLElement).offsetLeft
-    : 0;
+
+  useLayoutEffect(() => {
+    const track = sliderTrackRef.current;
+    const activeSlide = track?.children[carouselIndex] as HTMLElement | undefined;
+    if (activeSlide) setCarouselOffset(activeSlide.offsetLeft);
+  }, [carouselIndex]);
   const [activeProcess, setActiveProcess] = useState(0);
 
   useEffect(() => {
@@ -186,7 +190,9 @@ function Index() {
                   if (carouselIndex === services.length) {
                     setIsCarouselResetting(true);
                     setCarouselIndex(0);
-                    window.requestAnimationFrame(() => setIsCarouselResetting(false));
+                    window.requestAnimationFrame(() => {
+                      window.requestAnimationFrame(() => setIsCarouselResetting(false));
+                    });
                   }
                 }}
               >
