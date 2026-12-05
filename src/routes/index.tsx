@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollSequenceHero } from "@/components/ScrollSequenceHero";
@@ -145,44 +145,60 @@ function Index() {
 
       <section className="studio-section studio-services" id="services">
         <div className="studio-section__inner">
+          <div className="studio-services__heading">
+            <p className="studio-editorial-kicker">THOUGHTFUL BY DESIGN</p>
+            <h2 className="studio-section-title">Considered from<br />the outset.</h2>
+            <p>From a first sketch to the last detail, each part of the process stays connected to the whole.</p>
+          </div>
           <div className="studio-services__slider-layout">
-            <div className="studio-services__slider-copy">
-              <p className="studio-editorial-kicker">THOUGHTFUL BY DESIGN</p>
-              <h2 className="studio-section-title">
-                Considered from
-                <br />
-                the outset.
-              </h2>
-              <p className="studio-services__intro">
-                From a first sketch to the last detail, each part of the process stays connected
-                to the whole.
-              </p>
+            <div className="studio-services__slider-copy" aria-live="polite">
+              <p className="studio-editorial-kicker">OUR SERVICES / {selectedService.number}</p>
+              <h3 className="studio-services__selected-title" key={selectedService.title}>{selectedService.title}</h3>
+              <p className="studio-services__intro" key={selectedService.description}>{selectedService.description}</p>
               <a className="studio-services__cta" href="#contact">
                 <span>Let’s talk about your project</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
-            <div className="studio-services__slider" aria-label="Explore our services">
-              {services.map((service, index) => (
-                <button
-                  className={`studio-services__slide${activeService === index ? " is-active" : ""}`}
-                  key={service.number}
-                  type="button"
-                  aria-label={`${service.title}: ${service.description}`}
-                  aria-pressed={activeService === index}
-                  style={{ backgroundImage: `linear-gradient(180deg, rgba(17, 17, 15, 0.02) 35%, rgba(17, 17, 15, 0.78) 100%), url("${service.image}")` }}
-                  onMouseEnter={() => setActiveService(index)}
-                  onFocus={() => setActiveService(index)}
-                  onClick={() => setActiveService(index)}
-                >
-                  <span className="studio-services__slide-number">{service.number}</span>
-                  <span className="studio-services__slide-content">
-                    <span className="studio-services__slide-title">{service.title}</span>
-                    <span className="studio-services__slide-description">{service.description}</span>
-                  </span>
-                  <span className="studio-services__slide-arrow" aria-hidden="true"><ArrowUpRight /></span>
-                </button>
-              ))}
+            <div className="studio-services__slider-viewport" aria-label="Explore our services">
+              <div
+                className={`studio-services__slider-track${isCarouselResetting ? " is-resetting" : ""}`}
+                style={{ transform: `translateX(calc(-${carouselIndex} * (clamp(10rem, 16vw, 14rem) + clamp(0.8rem, 1.6vw, 1.5rem))))` }}
+                onTransitionEnd={() => {
+                  if (carouselIndex === services.length) {
+                    setIsCarouselResetting(true);
+                    setCarouselIndex(0);
+                    window.requestAnimationFrame(() => setIsCarouselResetting(false));
+                  }
+                }}
+              >
+                {[...services, services[0]].map((service, trackIndex) => {
+                  const index = trackIndex % services.length;
+                  const active = index === carouselIndex % services.length;
+                  return (
+                    <button
+                      className={`studio-services__slide${active ? " is-active" : ""}`}
+                      key={`${service.number}-${trackIndex}`}
+                      type="button"
+                      aria-label={`View ${service.title}: ${service.description}`}
+                      aria-pressed={active}
+                      style={{ backgroundImage: `linear-gradient(180deg, rgba(17, 17, 15, 0.04) 20%, rgba(17, 17, 15, 0.7) 100%), url("${service.image}")` }}
+                      onClick={() => {
+                        setActiveService(index);
+                        setCarouselIndex(index >= carouselIndex % services.length ? index : index + services.length);
+                      }}
+                    >
+                      <span className="studio-services__slide-top">
+                        <span className="studio-services__slide-number">{service.number}</span>
+                        <span className="studio-services__slide-arrow" aria-hidden="true"><ArrowUpRight /></span>
+                      </span>
+                      <span className="studio-services__slide-content">
+                        <span className="studio-services__slide-title">{service.title}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
