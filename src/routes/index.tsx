@@ -145,8 +145,9 @@ function Index() {
 
       <section className="studio-section studio-services" id="services">
         <div className="studio-section__inner">
-          <div className="studio-services__editorial">
-            <div className="studio-services__header">
+          <div className="studio-services__slider-layout">
+            <div className="studio-services__slider-copy">
+              <p className="studio-editorial-kicker">THOUGHTFUL BY DESIGN</p>
               <h2 className="studio-section-title">
                 Considered from
                 <br />
@@ -156,24 +157,30 @@ function Index() {
                 From a first sketch to the last detail, each part of the process stays connected
                 to the whole.
               </p>
+              <a className="studio-services__cta" href="#contact">
+                <span>Let’s talk about your project</span>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
             </div>
-            <div className="studio-services__list" aria-label="Our services">
+            <div className="studio-services__slider" aria-label="Explore our services">
               {services.map((service, index) => (
                 <button
-                  className={`studio-service${activeService === index ? " is-active" : ""}`}
+                  className={`studio-services__slide${activeService === index ? " is-active" : ""}`}
                   key={service.number}
                   type="button"
+                  aria-label={`${service.title}: ${service.description}`}
                   aria-pressed={activeService === index}
-                  style={{ backgroundImage: `linear-gradient(90deg, rgba(17, 17, 15, 0.72), rgba(17, 17, 15, 0.22)), url("${service.image}")` }}
+                  style={{ backgroundImage: `linear-gradient(180deg, rgba(17, 17, 15, 0.02) 35%, rgba(17, 17, 15, 0.78) 100%), url("${service.image}")` }}
                   onMouseEnter={() => setActiveService(index)}
                   onFocus={() => setActiveService(index)}
                   onClick={() => setActiveService(index)}
                 >
-                  <span className="studio-service__description">{service.description}</span>
-                  <span className="studio-service__title">{service.title}</span>
-                  <span className="studio-service__mark" aria-hidden="true">
-                    <ArrowRight />
+                  <span className="studio-services__slide-number">{service.number}</span>
+                  <span className="studio-services__slide-content">
+                    <span className="studio-services__slide-title">{service.title}</span>
+                    <span className="studio-services__slide-description">{service.description}</span>
                   </span>
+                  <span className="studio-services__slide-arrow" aria-hidden="true"><ArrowUpRight /></span>
                 </button>
               ))}
             </div>
