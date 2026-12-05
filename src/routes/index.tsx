@@ -86,9 +86,21 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [activeService, setActiveService] = useState(0);
-  const selectedService = services[activeService];
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const [isCarouselResetting, setIsCarouselResetting] = useState(false);
+  const sliderTrackRef = useRef<HTMLDivElement>(null);
+  const selectedService = services[carouselIndex % services.length];
+  const carouselOffset = sliderTrackRef.current && sliderTrackRef.current.children[carouselIndex]
+    ? (sliderTrackRef.current.children[carouselIndex] as HTMLElement).offsetLeft
+    : 0;
   const [activeProcess, setActiveProcess] = useState(0);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setCarouselIndex((current) => current + 1);
+    }, 3600);
+    return () => window.clearInterval(interval);
+  }, []);
 
   return (
     <main className="studio-site">
@@ -184,7 +196,6 @@ function Index() {
                       aria-pressed={active}
                       style={{ backgroundImage: `linear-gradient(180deg, rgba(17, 17, 15, 0.04) 20%, rgba(17, 17, 15, 0.7) 100%), url("${service.image}")` }}
                       onClick={() => {
-                        setActiveService(index);
                         setCarouselIndex(index >= carouselIndex % services.length ? index : index + services.length);
                       }}
                     >
