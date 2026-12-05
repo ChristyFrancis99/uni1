@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollSequenceHero } from "@/components/ScrollSequenceHero";
 import { SEQUENCE_FRAME_URLS } from "@/lib/sequence-frame-assets";
@@ -210,6 +210,15 @@ function Index() {
                     </button>
                   );
                 })}
+              </div>
+              <div className="studio-services__slider-controls" aria-label="Service slider controls">
+                <span className="studio-services__slider-count">{String((carouselIndex % services.length) + 1).padStart(2, "0")} <span>/</span> {String(services.length).padStart(2, "0")}</span>
+                <button type="button" aria-label="Previous service" onClick={() => setCarouselIndex((current) => current <= 0 ? services.length - 1 : current - 1)}>
+                  <ArrowLeft aria-hidden="true" />
+                </button>
+                <button type="button" aria-label="Next service" onClick={() => setCarouselIndex((current) => current >= services.length - 1 ? 0 : current + 1)}>
+                  <ArrowRight aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>
