@@ -207,13 +207,17 @@ function Index() {
         </div>
       </section>
 
-      <section className="studio-process" id="process">
-        <div className="studio-process__inner">
-          <div className="studio-process__intro">
-            <p className="studio-editorial-kicker">FROM FIRST THOUGHT TO FEELING AT HOME</p>
-            <h2 className="studio-section-title">A clear process.<br /><em>Room to discover.</em></h2>
-            <p>Every project is different, but the best work comes from a shared understanding. We keep the process thoughtful, open and grounded in the way you want to live.</p>
-            <a className="studio-text-link" href="#contact">Talk through your project <ArrowDownRight aria-hidden="true" /></a>
+      <section className="studio-section studio-process" id="process">
+        <div className="studio-section__inner studio-process__inner">
+          <div className="studio-process__header">
+            <div>
+              <p className="studio-editorial-kicker">FROM FIRST THOUGHT TO FEELING AT HOME</p>
+              <h2 className="studio-section-title">A clear process.<br /><em>Room to discover.</em></h2>
+            </div>
+            <div className="studio-process__summary">
+              <p>Every project is different, but the best work comes from a shared understanding. We keep the process thoughtful, open and grounded in the way you want to live.</p>
+              <a className="studio-text-link" href="#contact">Talk through your project <ArrowDownRight aria-hidden="true" /></a>
+            </div>
           </div>
           <div className="studio-process__steps">
             <article className="studio-process__step">
