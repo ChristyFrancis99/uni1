@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollSequenceHero } from "@/components/ScrollSequenceHero";
@@ -163,7 +163,7 @@ function Index() {
             <div className="studio-services__slider-viewport" aria-label="Explore our services">
               <div
                 className={`studio-services__slider-track${isCarouselResetting ? " is-resetting" : ""}`}
-                style={{ transform: `translateX(calc(-${carouselIndex} * (clamp(10rem, 16vw, 14rem) + clamp(0.8rem, 1.6vw, 1.5rem))))` }}
+                ref={sliderTrackRef}\n                style={{ transform: `translateX(-${carouselOffset}px)` }}
                 onTransitionEnd={() => {
                   if (carouselIndex === services.length) {
                     setIsCarouselResetting(true);
