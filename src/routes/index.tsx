@@ -175,7 +175,8 @@ function Index() {
             <div className="studio-services__slider-viewport" aria-label="Explore our services">
               <div
                 className={`studio-services__slider-track${isCarouselResetting ? " is-resetting" : ""}`}
-                ref={sliderTrackRef}\n                style={{ transform: `translateX(-${carouselOffset}px)` }}
+                ref={sliderTrackRef}
+                style={{ transform: `translateX(-${carouselOffset}px)` }}
                 onTransitionEnd={() => {
                   if (carouselIndex === services.length) {
                     setIsCarouselResetting(true);
