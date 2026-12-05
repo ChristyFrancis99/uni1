@@ -336,11 +336,14 @@ function Index() {
               <a href="#top">Home</a>
               <a href="#studio">Studio</a>
               <a href="#services">Services</a>
+              <a href="#principles">Design principles</a>
+              <a href="#process">Our process</a>
               <a href="#work">Selected work</a>
             </div>
             <div className="studio-footer__link-group">
               <span className="studio-footer__eyebrow">Get in touch</span>
               <a href="#approach">Our approach</a>
+              <a href="#process">How we work</a>
               <a href="#contact">Contact</a>
               <a href={`mailto:${studioEmail}`}>{studioEmail}</a>
             </div>
