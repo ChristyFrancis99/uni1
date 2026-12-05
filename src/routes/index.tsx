@@ -237,6 +237,7 @@ function Index() {
                 onFocus={() => setActiveProcess(index)}
                 onClick={() => setActiveProcess(index)}
               >
+                <span className="studio-process__number-circle" aria-label={`Step ${index + 1}`}>{index + 1}</span>
                 <span className="studio-service__description">{step.description}</span>
                 <span className="studio-service__title">{step.title}</span>
                 <span className="studio-service__mark" aria-hidden="true"><ArrowRight /></span>
