@@ -88,6 +88,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [activeService, setActiveService] = useState(0);
   const selectedService = services[activeService];
+  const [activeProcess, setActiveProcess] = useState(0);
 
   return (
     <main className="studio-site">
@@ -219,19 +220,29 @@ function Index() {
               <a className="studio-text-link" href="#contact">Talk through your project <ArrowDownRight aria-hidden="true" /></a>
             </div>
           </div>
-          <div className="studio-process__steps">
-            <article className="studio-process__step">
-              <span>01</span><div><h3>Listen & understand</h3><p>We begin with your routines, priorities, site and aspirations — and the things that matter most to you.</p></div>
-            </article>
-            <article className="studio-process__step">
-              <span>02</span><div><h3>Explore the possibilities</h3><p>Ideas take shape through layouts, material direction and conversations that help us find the right approach.</p></div>
-            </article>
-            <article className="studio-process__step">
-              <span>03</span><div><h3>Resolve the details</h3><p>We bring the bigger picture and the smaller decisions together, keeping function, feeling and finish connected.</p></div>
-            </article>
-            <article className="studio-process__step">
-              <span>04</span><div><h3>Make it yours</h3><p>The result is a considered place shaped around you — ready to become part of your everyday story.</p></div>
-            </article>
+          <div className="studio-process__steps" aria-label="Our process">
+            {[
+              { number: "01", title: "Listen & understand", description: "We begin with your routines, priorities, site and aspirations — and the things that matter most to you.", image: SEQUENCE_FRAME_URLS[12] ?? "" },
+              { number: "02", title: "Explore the possibilities", description: "Ideas take shape through layouts, material direction and conversations that help us find the right approach.", image: SEQUENCE_FRAME_URLS[34] ?? "" },
+              { number: "03", title: "Resolve the details", description: "We bring the bigger picture and the smaller decisions together, keeping function, feeling and finish connected.", image: SEQUENCE_FRAME_URLS[55] ?? "" },
+              { number: "04", title: "Make it yours", description: "The result is a considered place shaped around you — ready to become part of your everyday story.", image: SEQUENCE_FRAME_URLS[73] ?? "" },
+            ].map((step, index) => (
+              <button
+                className={`studio-process__step${activeProcess === index ? " is-active" : ""}`}
+                key={step.number}
+                type="button"
+                aria-pressed={activeProcess === index}
+                style={{ backgroundImage: `linear-gradient(90deg, rgba(17, 17, 15, 0.72), rgba(17, 17, 15, 0.22)), url("${step.image}")` }}
+                onMouseEnter={() => setActiveProcess(index)}
+                onFocus={() => setActiveProcess(index)}
+                onClick={() => setActiveProcess(index)}
+              >
+                <span className="studio-process__number">{step.number}</span>
+                <span className="studio-process__title">{step.title}</span>
+                <span className="studio-process__description">{step.description}</span>
+                <span className="studio-process__mark" aria-hidden="true"><ArrowRight /></span>
+              </button>
+            ))}
           </div>
         </div>
       </section>
