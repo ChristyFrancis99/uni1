@@ -2194,3 +2194,77 @@ html.lenis body {
     height: 2.2rem;
   }
 }
+
+
+/* Process rows: restore comfortable left inset and add numbered circular markers. */
+.studio-process .studio-process__steps.studio-services__list {
+  width: 100%;
+  margin-left: 0;
+  overflow: visible;
+}
+.studio-process .studio-process__steps .studio-service {
+  grid-template-columns: 3.25rem minmax(10rem, 0.8fr) minmax(0, 1.7fr) minmax(3.25rem, 0.35fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  padding-left: clamp(1.5rem, 5vw, 5rem);
+  padding-right: clamp(1.5rem, 5vw, 5rem);
+}
+.studio-process__number-circle {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  justify-self: start;
+  align-self: center;
+  border: 1px solid rgb(248 246 239 / 82%);
+  border-radius: 50%;
+  color: #f8f6ef;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  transition: color 250ms ease, background 250ms ease, border-color 250ms ease, transform 300ms ease;
+}
+.studio-process .studio-process__steps .studio-service.is-active .studio-process__number-circle,
+.studio-process .studio-process__steps .studio-service:hover .studio-process__number-circle,
+.studio-process .studio-process__steps .studio-service:focus-visible .studio-process__number-circle {
+  border-color: #f8f6ef;
+  background: #f8f6ef;
+  color: var(--studio-ink, #20211c);
+  transform: scale(1.04);
+}
+@media (max-width: 900px) {
+  .studio-process .studio-process__steps .studio-service {
+    grid-template-columns: 2.8rem minmax(0, 1fr) 2.6rem;
+    padding-left: clamp(1.25rem, 4vw, 2.5rem);
+    padding-right: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  .studio-process .studio-process__steps .studio-process__number-circle {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-top: 0.15rem;
+  }
+  .studio-process .studio-process__steps .studio-service__description {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .studio-process .studio-process__steps .studio-service__title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .studio-process .studio-process__steps .studio-service__mark {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+@media (max-width: 640px) {
+  .studio-process .studio-process__steps .studio-service {
+    grid-template-columns: 2.4rem minmax(0, 1fr) 2.2rem;
+    padding: 1.4rem 1rem;
+  }
+  .studio-process .studio-process__steps .studio-process__number-circle {
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 0.72rem;
+  }
+}
