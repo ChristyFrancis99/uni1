@@ -97,8 +97,13 @@ function Index() {
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setCarouselIndex((current) => current + 1);
-    }, 3600);
+      setCarouselIndex((current) => {
+        // Move onto the cloned first card after card 4; transition-end resets
+        // to the real first card without a visible jump, creating a circular loop.
+        if (current >= services.length - 1) return services.length;
+        return current + 1;
+      });
+    }, 3500);
     return () => window.clearInterval(interval);
   }, []);
 
