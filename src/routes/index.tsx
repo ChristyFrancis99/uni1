@@ -180,6 +180,58 @@ function Index() {
         </div>
       </section>
 
+      <section className="studio-section studio-principles" id="principles">
+        <div className="studio-section__inner">
+          <div className="studio-principles__heading">
+            <p className="studio-editorial-kicker">THE DETAILS MAKE THE DIFFERENCE</p>
+            <h2 className="studio-section-title">Designed for the way<br /><em>life actually happens.</em></h2>
+            <p className="studio-principles__intro">Good design isn’t only what you notice at first glance. It’s what keeps working quietly, day after day.</p>
+          </div>
+          <div className="studio-principles__grid">
+            <article className="studio-principle">
+              <span className="studio-principle__number">01 / LIGHT</span>
+              <h3>Let the daylight lead.</h3>
+              <p>We consider how sunlight moves through a room, where shadows settle, and how openings connect the inside to the changing day.</p>
+            </article>
+            <article className="studio-principle">
+              <span className="studio-principle__number">02 / MATERIAL</span>
+              <h3>Choose what lasts.</h3>
+              <p>Honest materials, tactile finishes and a restrained palette bring warmth without asking for attention.</p>
+            </article>
+            <article className="studio-principle">
+              <span className="studio-principle__number">03 / PURPOSE</span>
+              <h3>Make space matter.</h3>
+              <p>Every threshold, corner and shared surface should earn its place by making everyday routines feel easier and more natural.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="studio-process" id="process">
+        <div className="studio-process__inner">
+          <div className="studio-process__intro">
+            <p className="studio-editorial-kicker">FROM FIRST THOUGHT TO FEELING AT HOME</p>
+            <h2 className="studio-section-title">A clear process.<br /><em>Room to discover.</em></h2>
+            <p>Every project is different, but the best work comes from a shared understanding. We keep the process thoughtful, open and grounded in the way you want to live.</p>
+            <a className="studio-text-link" href="#contact">Talk through your project <ArrowDownRight aria-hidden="true" /></a>
+          </div>
+          <div className="studio-process__steps">
+            <article className="studio-process__step">
+              <span>01</span><div><h3>Listen & understand</h3><p>We begin with your routines, priorities, site and aspirations — and the things that matter most to you.</p></div>
+            </article>
+            <article className="studio-process__step">
+              <span>02</span><div><h3>Explore the possibilities</h3><p>Ideas take shape through layouts, material direction and conversations that help us find the right approach.</p></div>
+            </article>
+            <article className="studio-process__step">
+              <span>03</span><div><h3>Resolve the details</h3><p>We bring the bigger picture and the smaller decisions together, keeping function, feeling and finish connected.</p></div>
+            </article>
+            <article className="studio-process__step">
+              <span>04</span><div><h3>Make it yours</h3><p>The result is a considered place shaped around you — ready to become part of your everyday story.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section className="studio-section studio-work" id="work">
         <div className="studio-section__inner">
           <div className="studio-work__header">
