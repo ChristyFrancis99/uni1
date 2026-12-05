@@ -220,7 +220,7 @@ function Index() {
               <a className="studio-text-link" href="#contact">Talk through your project <ArrowDownRight aria-hidden="true" /></a>
             </div>
           </div>
-          <div className="studio-process__steps" aria-label="Our process">
+          <div className="studio-services__list studio-process__steps" aria-label="Our process">
             {[
               { number: "01", title: "Listen & understand", description: "We begin with your routines, priorities, site and aspirations — and the things that matter most to you.", image: SEQUENCE_FRAME_URLS[12] ?? "" },
               { number: "02", title: "Explore the possibilities", description: "Ideas take shape through layouts, material direction and conversations that help us find the right approach.", image: SEQUENCE_FRAME_URLS[34] ?? "" },
@@ -228,7 +228,7 @@ function Index() {
               { number: "04", title: "Make it yours", description: "The result is a considered place shaped around you — ready to become part of your everyday story.", image: SEQUENCE_FRAME_URLS[73] ?? "" },
             ].map((step, index) => (
               <button
-                className={`studio-process__step${activeProcess === index ? " is-active" : ""}`}
+                className={`studio-service${activeProcess === index ? " is-active" : ""}`}
                 key={step.number}
                 type="button"
                 aria-pressed={activeProcess === index}
@@ -237,10 +237,9 @@ function Index() {
                 onFocus={() => setActiveProcess(index)}
                 onClick={() => setActiveProcess(index)}
               >
-                <span className="studio-process__number">{step.number}</span>
-                <span className="studio-process__title">{step.title}</span>
-                <span className="studio-process__description">{step.description}</span>
-                <span className="studio-process__mark" aria-hidden="true"><ArrowRight /></span>
+                <span className="studio-service__description">{step.description}</span>
+                <span className="studio-service__title">{step.title}</span>
+                <span className="studio-service__mark" aria-hidden="true"><ArrowRight /></span>
               </button>
             ))}
           </div>
