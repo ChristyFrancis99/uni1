@@ -2451,19 +2451,23 @@ html.lenis body {
 }
 
 
-/* Make the selected service card the visual focus; supporting cards stay compact. */
+/* Reference-style carousel: fixed track geometry prevents the cards jumping
+   when the featured card grows; the active card scales visually instead. */
 .studio-services__slide {
-  flex-basis: clamp(7.5rem, 10vw, 9rem);
-  width: clamp(7.5rem, 10vw, 9rem);
+  flex: 0 0 clamp(9rem, 11vw, 10.5rem);
+  width: clamp(9rem, 11vw, 10.5rem);
   height: clamp(15rem, 24vw, 20rem);
-  filter: saturate(.78);
+  filter: saturate(.72);
+  transform: translateY(0) scale(.96);
+  transform-origin: center center;
+  transition: transform 560ms cubic-bezier(.22, 1, .36, 1), filter 420ms ease;
 }
 .studio-services__slide.is-active {
-  flex-basis: clamp(12rem, 17vw, 15rem);
-  width: clamp(12rem, 17vw, 15rem);
+  flex-basis: clamp(9rem, 11vw, 10.5rem);
+  width: clamp(9rem, 11vw, 10.5rem);
   height: clamp(18rem, 29vw, 24rem);
   filter: saturate(1.08);
-  transform: translateY(-.35rem);
+  transform: translateY(-.35rem) scale(1.12);
 }
 .studio-services__slider-controls {
   display: flex;
@@ -2500,10 +2504,10 @@ html.lenis body {
 .studio-services__slider-controls button svg { width: 1.05rem; height: 1.05rem; }
 @media (max-width: 900px) {
   .studio-services__slide { flex-basis: 8.5rem; width: 8.5rem; height: 17rem; }
-  .studio-services__slide.is-active { flex-basis: 13rem; width: 13rem; height: 20rem; }
+  .studio-services__slide.is-active { flex-basis: 8.5rem; width: 8.5rem; height: 20rem; transform: translateY(-.3rem) scale(1.1); }
 }
 @media (max-width: 640px) {
   .studio-services__slide { flex-basis: 7.5rem; width: 7.5rem; height: 15rem; }
-  .studio-services__slide.is-active { flex-basis: 11rem; width: 11rem; height: 17rem; }
+  .studio-services__slide.is-active { flex-basis: 7.5rem; width: 7.5rem; height: 17rem; transform: translateY(-.2rem) scale(1.06); }
   .studio-services__slider-controls { padding-right: 1.25rem; }
 }
