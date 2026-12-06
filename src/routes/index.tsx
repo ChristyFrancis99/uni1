@@ -179,11 +179,11 @@ function Index() {
           </div>
           <div className="studio-services__slider-layout">
             <div className="studio-services__slider-copy" aria-live="polite">
-              <p className="studio-editorial-kicker">OUR SERVICES / {selectedService.number}</p>
+              <p className="studio-editorial-kicker">{selectedService.number}</p>
               <h3 className="studio-services__selected-title" key={selectedService.title}>{selectedService.title}</h3>
               <p className="studio-services__intro" key={selectedService.description}>{selectedService.description}</p>
               <a className="studio-services__cta" href="#contact">
-                <span>Let’s talk about your project</span>
+                <span>Know More</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
@@ -229,11 +229,10 @@ function Index() {
                 })}
               </div>
               <div className="studio-services__slider-controls" aria-label="Service slider controls">
-                <span className="studio-services__slider-count">{String((carouselIndex % services.length) + 1).padStart(2, "0")} <span>/</span> {String(services.length).padStart(2, "0")}</span>
-                <button type="button" aria-label="Previous service" onClick={() => setCarouselIndex((current) => current - 1)}>
+                <button className="studio-services__slider-prev" type="button" aria-label="Previous service" onClick={() => setCarouselIndex((current) => current - 1)}>
                   <ArrowLeft aria-hidden="true" />
                 </button>
-                <button type="button" aria-label="Next service" onClick={() => setCarouselIndex((current) => current + 1)}>
+                <button className="studio-services__slider-next" type="button" aria-label="Next service" onClick={() => setCarouselIndex((current) => current + 1)}>
                   <ArrowRight aria-hidden="true" />
                 </button>
               </div>
