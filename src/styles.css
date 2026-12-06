@@ -2603,3 +2603,36 @@ html.lenis body {
     padding: 1.4rem 1rem;
   }
 }
+
+
+/* Slightly reduce process row height and typography while keeping full-screen images. */
+.studio-process .studio-process__steps .studio-service {
+  min-height: clamp(13rem, 22vw, 19rem);
+}
+.studio-process .studio-process__steps .studio-service__title {
+  font-size: clamp(2rem, 4.8vw, 4.6rem);
+}
+.studio-process .studio-process__steps .studio-service__description {
+  font-size: clamp(0.78rem, 1vw, 0.92rem);
+}
+.studio-process .studio-process__steps .studio-process__number-circle {
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 0.76rem;
+}
+@media (max-width: 900px) {
+  .studio-process .studio-process__steps .studio-service {
+    min-height: clamp(12rem, 25vw, 17rem);
+  }
+  .studio-process .studio-process__steps .studio-service__title {
+    font-size: clamp(1.8rem, 5.2vw, 3.5rem);
+  }
+}
+@media (max-width: 640px) {
+  .studio-process .studio-process__steps .studio-service {
+    min-height: 12.5rem;
+  }
+  .studio-process .studio-process__steps .studio-service__title {
+    font-size: clamp(1.55rem, 6.5vw, 2.2rem);
+  }
+}
