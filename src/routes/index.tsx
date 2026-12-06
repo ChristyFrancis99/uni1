@@ -86,7 +86,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [carouselIndex, setCarouselIndex] = useState(0);
+  // Keep the active cards in the middle copy so the carousel can travel
+  // smoothly in either direction before invisibly resetting at either edge.
+  const [carouselIndex, setCarouselIndex] = useState(services.length);
   const [isCarouselResetting, setIsCarouselResetting] = useState(false);
   const [carouselOffset, setCarouselOffset] = useState(0);
   const sliderTrackRef = useRef<HTMLDivElement>(null);
@@ -101,15 +103,19 @@ function Index() {
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setCarouselIndex((current) => {
-        // Move onto the cloned first card after card 4; transition-end resets
-        // to the real first card without a visible jump, creating a circular loop.
-        if (current >= services.length - 1) return services.length;
-        return current + 1;
-      });
+      setCarouselIndex((current) => current + 1);
     }, 3500);
     return () => window.clearInterval(interval);
   }, []);
+
+  const goToService = (serviceIndex: number) => {
+    const length = services.length;
+    const candidates = [serviceIndex, serviceIndex + length, serviceIndex + length * 2];
+    const target = candidates.reduce((best, candidate) =>
+      Math.abs(candidate - carouselIndex) < Math.abs(best - carouselIndex) ? candidate : best
+    );
+    setCarouselIndex(target);
+  };
 
   return (
     <main className="studio-site">
@@ -186,19 +192,21 @@ function Index() {
                 className={`studio-services__slider-track${isCarouselResetting ? " is-resetting" : ""}`}
                 ref={sliderTrackRef}
                 style={{ transform: `translateX(-${carouselOffset}px)` }}
-                onTransitionEnd={() => {
-                  if (carouselIndex === services.length) {
+                onTransitionEnd={(event) => {
+                  if (event.propertyName !== "transform") return;
+                  const length = services.length;
+                  if (carouselIndex < length || carouselIndex >= length * 2) {
                     setIsCarouselResetting(true);
-                    setCarouselIndex(0);
+                    setCarouselIndex(length + ((carouselIndex % length) + length) % length);
                     window.requestAnimationFrame(() => {
                       window.requestAnimationFrame(() => setIsCarouselResetting(false));
                     });
                   }
                 }}
               >
-                {[...services, services[0]].map((service, trackIndex) => {
+                {[...services, ...services, ...services].map((service, trackIndex) => {
                   const index = trackIndex % services.length;
-                  const active = index === carouselIndex % services.length;
+                  const active = trackIndex === carouselIndex;
                   return (
                     <button
                       className={`studio-services__slide${active ? " is-active" : ""}`}
@@ -207,9 +215,7 @@ function Index() {
                       aria-label={`View ${service.title}: ${service.description}`}
                       aria-pressed={active}
                       style={{ backgroundImage: `linear-gradient(180deg, rgba(17, 17, 15, 0.04) 20%, rgba(17, 17, 15, 0.7) 100%), url("${service.image}")` }}
-                      onClick={() => {
-                        setCarouselIndex(index >= carouselIndex % services.length ? index : index + services.length);
-                      }}
+                      onClick={() => goToService(index)}
                     >
                       <span className="studio-services__slide-top">
                         <span className="studio-services__slide-number">{service.number}</span>
@@ -224,10 +230,10 @@ function Index() {
               </div>
               <div className="studio-services__slider-controls" aria-label="Service slider controls">
                 <span className="studio-services__slider-count">{String((carouselIndex % services.length) + 1).padStart(2, "0")} <span>/</span> {String(services.length).padStart(2, "0")}</span>
-                <button type="button" aria-label="Previous service" onClick={() => setCarouselIndex((current) => current <= 0 ? services.length - 1 : current - 1)}>
+                <button type="button" aria-label="Previous service" onClick={() => setCarouselIndex((current) => current - 1)}>
                   <ArrowLeft aria-hidden="true" />
                 </button>
-                <button type="button" aria-label="Next service" onClick={() => setCarouselIndex((current) => current >= services.length - 1 ? 0 : current + 1)}>
+                <button type="button" aria-label="Next service" onClick={() => setCarouselIndex((current) => current + 1)}>
                   <ArrowRight aria-hidden="true" />
                 </button>
               </div>
