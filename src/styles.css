@@ -2642,3 +2642,13 @@ html.lenis body {
 .studio-intro {
   padding-top: clamp(1.5rem, 3vw, 3rem);
 }
+
+
+/* Tighten the entire intro section so no oversized blank band remains between sections. */
+.studio-site > .studio-intro {
+  padding-top: clamp(1rem, 2vw, 2rem);
+  padding-bottom: clamp(2rem, 4vw, 4rem);
+}
+.studio-site > .studio-intro .studio-intro__grid {
+  margin-top: 0;
+}
