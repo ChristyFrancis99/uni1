@@ -2514,7 +2514,6 @@ html.lenis body {
 
 
 /* Services section: align with the supplied split-layout carousel reference. */
-.studio-services__heading { display: none; }
 .studio-services__slider-layout {
   grid-template-columns: minmax(15rem, .72fr) minmax(0, 1.7fr);
   gap: clamp(2.5rem, 5vw, 5rem);
