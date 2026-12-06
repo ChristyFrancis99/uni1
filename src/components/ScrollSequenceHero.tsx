@@ -282,13 +282,48 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
         if (disposed) return;
 
         gsap.registerPlugin(ScrollTrigger);
-        const lenis = new Lenis({ autoRaf: false, duration: 1.1, smoothWheel: true });
+        const smoothScrollEase = (t: number) => 1 - Math.pow(1 - t, 4);
+        const lenis = new Lenis({
+          autoRaf: false,
+          lerp: 0.085,
+          smoothWheel: true,
+          wheelMultiplier: 0.95,
+          syncTouch: false,
+          overscroll: true,
+          respectReducedMotion: true,
+        });
         lenisRef.current = {
-          scrollTo: (target, options) => lenis.scrollTo(target, options),
+          scrollTo: (target, options) =>
+            lenis.scrollTo(target, { easing: smoothScrollEase, ...options }),
         };
         const onScroll = () => ScrollTrigger.update();
         const ticker = (time: number) => lenis.raf(time * 1000);
+        const handleAnchorClick = (event: globalThis.MouseEvent) => {
+          if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+          ) {
+            return;
+          }
+          const targetNode = event.target;
+          if (!(targetNode instanceof Element)) return;
+          const anchor = targetNode.closest<HTMLAnchorElement>('a[href^="#"]');
+          if (!anchor) return;
+          const href = anchor.getAttribute("href");
+          if (!href || href.length <= 1) return;
+          const targetElement = document.getElementById(href.slice(1));
+          if (!targetElement) return;
+
+          event.preventDefault();
+          lenis.scrollTo(targetElement, { duration: 1.1, easing: smoothScrollEase });
+          window.history.replaceState(null, "", href);
+        };
         lenis.on("scroll", onScroll);
+        document.addEventListener("click", handleAnchorClick);
         gsap.ticker.add(ticker);
         gsap.ticker.lagSmoothing(0);
 
@@ -324,6 +359,7 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
         });
 
         scrollCleanup = () => {
+          document.removeEventListener("click", handleAnchorClick);
           lenis.off("scroll", onScroll);
           lenisRef.current = null;
           gsap.ticker.remove(ticker);
@@ -334,6 +370,12 @@ export function ScrollSequenceHero({ studioName }: ScrollSequenceHeroProps) {
           ScrollTrigger.refresh();
         };
         ScrollTrigger.refresh();
+        void document.fonts?.ready.then(() => {
+          if (!disposed) {
+            lenis.resize();
+            ScrollTrigger.refresh();
+          }
+        });
       } catch {
         // Keep the first frame visible as a static fallback if animation setup is unavailable.
       }
