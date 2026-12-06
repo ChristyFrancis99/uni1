@@ -2636,3 +2636,9 @@ html.lenis body {
     font-size: clamp(1.55rem, 6.5vw, 2.2rem);
   }
 }
+
+
+/* Remove the oversized blank gap immediately below the hero without changing other sections. */
+.studio-intro {
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+}
