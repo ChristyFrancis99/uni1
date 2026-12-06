@@ -2652,3 +2652,9 @@ html.lenis body {
 .studio-site > .studio-intro .studio-intro__grid {
   margin-top: 0;
 }
+
+
+/* Reduce the gap before the “A study in living well.” projects section only. */
+.studio-site > .studio-work {
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+}
