@@ -2658,3 +2658,18 @@ html.lenis body {
 .studio-site > .studio-work {
   padding-top: clamp(1.5rem, 3vw, 3rem);
 }
+
+
+/* Give the “More room to feel at home” intro section more breathing room. */
+.studio-site > .studio-intro {
+  padding-top: clamp(5rem, 9vw, 8rem);
+  padding-bottom: clamp(5rem, 9vw, 8rem);
+}
+.studio-site > .studio-intro .studio-intro__grid {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  column-gap: clamp(3rem, 9vw, 9rem);
+  row-gap: clamp(2.5rem, 5vw, 4rem);
+}
+.studio-site > .studio-intro .studio-intro__copy {
+  max-width: 34rem;
+}
